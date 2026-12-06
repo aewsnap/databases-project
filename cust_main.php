@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+
+<?php
+require "db.php";
+//start session
+session_start();
+if (!isset($_SESSION['username'])) {
+    header("LOCATION:login.php");
+    exit;
+}
+?>
 <html>
     <header>
         <h1>Husky Store</h1>
