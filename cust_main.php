@@ -5,29 +5,28 @@ require "db.php";
 //start session
 session_start();
 if (!isset($_SESSION['username'])) {
-    header("LOCATION:login.php");
-    exit;
-}
-?>
-<html>
+    //header("LOCATION:login.php");
+    ?>
+    <html>
     <header>
-        <h1>Husky Store</h1>
-        <nav>
-            <ul>
-                <li><a href="">Shop</a></li>
-                <li><a href="">Login</a></li>
-                <li><a href="">Register</a></li>
-            </ul>
-        </nav>
+        <ul>
+            <a href="">Shop</a>
+            <a href="">Login</a>
+            <a href="">Register</a>
+                
+        </ul>
     </header>
-
-    
-    <h1> Shop by category </h1>
+        <h1> Shop by category </h1>
 
     //form for selecting product category or showing available products
     <form method="post" action=".php">
+        //make the list of options to select in the drop down
         <p>Category
-            <select name="category" value="" > 
+            <select name="category">
+                <option value="grocery">Grocery</option>
+                <option value="tech">Technology</option>
+                <option value="stationary">Stationary</option>
+                <option value="Hygiene">Hygiene</option>
             <input type="submit" name="products" value="Show products">
         </p>
     </form>
@@ -38,7 +37,7 @@ if (!isset($_SESSION['username'])) {
     </p>
     <?php
     if ($_POST["products"]==0){
-        $products = product_table();
+        $products = product_table(/**PUT A CATEGORY VARIABLE HERE */);
         ?>
         <table>
             <tr>
@@ -63,3 +62,38 @@ if (!isset($_SESSION['username'])) {
     ?>
     
 </html>
+
+
+<?php
+} else {
+?>
+<html>
+    <header>
+        <nav>
+            
+            <?php
+            //when user is logged in, webpage looks like this
+            if (isset($_SESSION['username'])){
+            ?>
+            //TODO: need to adjust where things link to / what they do 
+            <form action="cust_main.php" method="post">
+                <input type="submit" name = "page" value="Shop">
+                <input type="submit" name = "page" value="Cart">
+                <input type="submit" name = "page" value="My orders">
+                <input type="submit" name = "page" value="Change password">
+                <input type="submit" name = "page" value="Logout">
+            </form>
+            <?php
+            }
+            ?>
+        </nav>
+    </header>
+    <?php
+        echo "<h1>".$_POST["page"]."</h1>";
+    ?>
+
+    
+    
+<?php
+}
+?>
