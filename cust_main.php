@@ -19,8 +19,8 @@ if (!isset($_SESSION['username'])) {
         <h1> Shop by category </h1>
     
     <!-- form for selecting product category or showing available products -->
-    <form method="post" action=".php">
-        //make the list of options to select in the drop down
+    <form method="post" action="cust_main.php">
+        <!-- //make the list of options to select in the drop down -->
         <p>Category
             <select name="category">
                 <option value="grocery">Grocery</option>
@@ -30,7 +30,7 @@ if (!isset($_SESSION['username'])) {
             <input type="submit" name="products" value="Show products">
         </p>
     </form>
-    //line underneath with link to login page
+    <!-- //line underneath with link to login page -->
     <p>
         <a href="login.php">Log in</a>
         to add products to your cart.
