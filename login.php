@@ -8,6 +8,7 @@
 ?>
 <?php 
     if(isset($_POST["login"])){
+        $_SESSION["username"] = $_POST["username"];
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
         if($auth == 1){
             header("LOCATION:main.php");
@@ -26,6 +27,3 @@
     <p>Username: <input type="text"  name="username"></p>
     <p>Input: <input type="password"  name="password"></p>
 </form>
-<?php
-$_SESSION["username"] = $_POST["username"];
-?>
