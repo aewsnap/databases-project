@@ -24,6 +24,6 @@
 
 
 <form action="login.php" method="post">
-    <p>Username: <input type="text"  name="username"></p>
+    <p>Username: <input type="text"  name="usernam"></p>
     <p>Input: <input type="password"  name="password"></p>
 </form>
