@@ -26,7 +26,7 @@ if (!isset($_SESSION['username'])) {
                 <option value="grocery">Grocery</option>
                 <option value="tech">Technology</option>
                 <option value="stationary">Stationary</option>
-                <option value="Hygiene">Hygiene</option>
+                <option value="hygiene">Hygiene</option>
             <input type="submit" name="products" value="Show products">
         </p>
     </form>
@@ -36,8 +36,8 @@ if (!isset($_SESSION['username'])) {
         to add products to your cart.
     </p>
     <?php
-    if ($_POST["products"]==0){
-        $products = product_table(/**PUT A CATEGORY VARIABLE HERE */);
+    if (isset($_POST["products"])){
+        $products = product_table($_POST["category"]);
         ?>
         <table>
             <tr>
@@ -70,11 +70,6 @@ if (!isset($_SESSION['username'])) {
 <html>
     <header>
         <nav>
-            
-            <?php
-            //when user is logged in, webpage looks like this
-            if (isset($_SESSION['username'])){
-            ?>
             //TODO: need to adjust where things link to / what they do 
             <form action="cust_main.php" method="post">
                 <input type="submit" name = "page" value="Shop">
@@ -83,9 +78,6 @@ if (!isset($_SESSION['username'])) {
                 <input type="submit" name = "page" value="Change password">
                 <input type="submit" name = "page" value="Logout">
             </form>
-            <?php
-            }
-            ?>
         </nav>
     </header>
     <?php
