@@ -17,8 +17,8 @@ if (!isset($_SESSION['username'])) {
         </ul>
     </header>
         <h1> Shop by category </h1>
-
-    //form for selecting product category or showing available products
+    
+    <!-- form for selecting product category or showing available products -->
     <form method="post" action=".php">
         //make the list of options to select in the drop down
         <p>Category
