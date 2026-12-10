@@ -1,7 +1,6 @@
 <?php
     require "db.php";
     session_start();
-    $_SESSION["username"] = $_POST["username"];
     if (isset($_POST["logout"])) {
         session_destroy();
     }
@@ -24,6 +23,9 @@
 
 
 <form action="login.php" method="post">
-    <p>Username: <input type="text"  name="usernam"></p>
+    <p>Username: <input type="text"  name="username"></p>
     <p>Input: <input type="password"  name="password"></p>
 </form>
+<?php
+$_SESSION["username"] = $_POST["username"];
+?>
