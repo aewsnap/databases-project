@@ -2,6 +2,8 @@
 <head>
     <link rel="stylesheet" href="style.css">
 </head>
+
+<h1>Customer Login</h1>
 <?php
     require "db.php";
     session_start();
@@ -26,8 +28,10 @@
     }
 ?> 
 
-
+<div>
 <form action="login.php" method="post">
     <p>Username: <input type="text"  name="username"></p>
     <p>Input: <input type="password"  name="password"></p>
+    <p>Log in <input type="submit" name="login"></p>
 </form>
+</div>

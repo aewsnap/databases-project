@@ -13,7 +13,7 @@ if (!isset($_SESSION['username'])) {
     <html>
     <header>
         <ul>
-            <a href="">Shop</a>
+            <a href="cust_main.php">Shop</a>
             <a href="login.php">Login</a>
             <a href="">Register</a>
                 
