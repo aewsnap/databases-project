@@ -32,6 +32,6 @@
 <form action="login.php" method="post">
     <p>Username: <input type="text"  name="username"></p>
     <p>Input: <input type="password"  name="password"></p>
-    <p><input type="Log in" name="login"></p>
+    <p><input type="submit" name="login" value="Log in"></p>
 </form>
 </div>
