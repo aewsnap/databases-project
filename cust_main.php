@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <?php
 require "db.php";
@@ -11,7 +14,7 @@ if (!isset($_SESSION['username'])) {
     <header>
         <ul>
             <a href="">Shop</a>
-            <a href="">Login</a>
+            <a href="login.php">Login</a>
             <a href="">Register</a>
                 
         </ul>
