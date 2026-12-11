@@ -1,3 +1,7 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <Header>
     <form action="emp_main.php" method="post"></form>
     <h1>Husky Store</h1>

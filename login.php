@@ -1,3 +1,7 @@
+
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <?php
     require "db.php";
     session_start();
