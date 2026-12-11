@@ -7,6 +7,7 @@ session_start();
 ?>
 <?php
 function top_header(){
+    if (!isset($_SESSION['username'])){
  ?>
     <header>
         <p align="left">
@@ -18,6 +19,22 @@ function top_header(){
                 
         </ul>
     </p>
+    </header>
+
+<?php
+} else {
+?>
+<header>
+        <nav>
+            <!--TODO: need to adjust where things link to / what they do -->
+            <form action="cust_main.php" method="post">
+                <input type="submit" name = "page" value="Shop">
+                <input type="submit" name = "page" value="Cart">
+                <input type="submit" name = "page" value="My orders">
+                <input type="submit" name = "page" value="Change password">
+                <input type="submit" name = "page" value="Logout">
+            </form>
+        </nav>
     </header>
 <?php
 }

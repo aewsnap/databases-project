@@ -3,21 +3,12 @@
 require "db.php";
 require "common.php";
 //start session
-
+session_start();
 if (!isset($_SESSION['username'])) {
+    top_header();
 ?>
-    ?>
     <html>
-    <header>
-        <p align="right">
-        <ul>
-            <a href="cust_main.php">Shop</a>
-            <a href="login.php">Login</a>
-            <a href="login.php?=">Register</a>
-                
-        </ul>
-    </p>
-    </header>
+    
         <h1> Shop by category </h1>
     
     <!-- form for selecting product category or showing available products -->
@@ -48,20 +39,9 @@ if (!isset($_SESSION['username'])) {
 } else {
 ?>
 <html>
-    <header>
-        <nav>
-            //TODO: need to adjust where things link to / what they do 
-            <form action="cust_main.php" method="post">
-                <input type="submit" name = "page" value="Shop">
-                <input type="submit" name = "page" value="Cart">
-                <input type="submit" name = "page" value="My orders">
-                <input type="submit" name = "page" value="Change password">
-                <input type="submit" name = "page" value="Logout">
-            </form>
-        </nav>
-    </header>
     <?php
-         echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
+        top_header();
+        echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
         echo "<h1>".$_POST["page"]."</h1>";
     ?>
 
