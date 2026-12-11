@@ -18,7 +18,7 @@
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
         if($auth == 1){
             echo $auth;
-            header("LOCATION:login.php");
+            //header("LOCATION:login.php");
             return;
         }elseif($auth == 2){
             header("LOCATION:emp_main.php");
