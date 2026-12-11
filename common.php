@@ -3,9 +3,7 @@
 </head>
 
 <?php 
-if (session_status === PHP_SESSION_NONE){
-    session_start();
-}
+session_start();
 ?>
 <?php
 function top_header(){
