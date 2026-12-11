@@ -8,16 +8,19 @@ require "db.php";
 //start session
 session_start();
 if (!isset($_SESSION['username'])) {
-    //header("LOCATION:login.php");
+    echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
+?>
     ?>
     <html>
     <header>
+        <p align="right">
         <ul>
             <a href="cust_main.php">Shop</a>
             <a href="login.php">Login</a>
             <a href="">Register</a>
                 
         </ul>
+    </p>
     </header>
         <h1> Shop by category </h1>
     
