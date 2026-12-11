@@ -1,7 +1,9 @@
-<head>
-    <link rel="stylesheet" href="style.css">
-</head>
-
+<?php
+require "db.php";
+require "common.php";
+session_start();
+top_header();
+?>
 <Header>
     <form action="emp_main.php" method="post"></form>
     <h1>Husky Store</h1>

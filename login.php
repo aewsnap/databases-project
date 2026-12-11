@@ -7,7 +7,7 @@
     if (isset($_POST["logout"])) {
         session_destroy();
     }
-
+    top_header();
 ?>
 <?php 
     if(isset($_POST["login"])){

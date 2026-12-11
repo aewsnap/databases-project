@@ -38,6 +38,7 @@ function top_header(){
     </header>
 <?php
 }
+}
 ?>
 
 <?php
