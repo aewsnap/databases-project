@@ -3,7 +3,6 @@
 require "db.php";
 require "common.php";
 //start session
-session_start();
 if (!isset($_SESSION['username'])) {
     top_header();
 ?>
