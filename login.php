@@ -1,12 +1,8 @@
 
-<head>
-    <link rel="stylesheet" href="style.css">
-</head>
-
 <h1>Customer Login</h1>
 <?php
     require "db.php";
-    session_start();
+    require "common.php";
     if (isset($_POST["logout"])) {
         session_destroy();
     }

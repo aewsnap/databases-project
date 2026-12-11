@@ -1,8 +1,4 @@
 <!DOCTYPE html>
-<head>
-    <link rel="stylesheet" href="style.css">
-</head>
-
 <?php
 require "db.php";
 require "common.php";
@@ -42,29 +38,7 @@ if (!isset($_SESSION['username'])) {
         to add products to your cart.
     </p>
     <?php
-    if (isset($_POST["products"])){
-        $products = product_table($_POST["category"]);
-        ?>
-        <table>
-            <tr>
-            <th>Product</th>
-            <th>Description</th>
-            <th>Price</th>
-            <th>In stock</th>
-            </tr>
-        <?php
-        foreach ($products as $row) {
-        //add the next row
-            echo "<tr>";
-        //add each col in the row
-            echo "<td>" . $row[0] . "</td>";
-            echo "<td>" . $row[1] . "</td>";
-            echo "<td>" . $row[2] . "</td>";
-            echo "<td>" . $row[3] . "</td>";
-            echo "</tr>";
-        }
-        echo "</table>";
-    }
+    show_table();
     ?>
     
 </html>
