@@ -5,10 +5,10 @@
 
 <?php
 require "db.php";
+require "common.php";
 //start session
-session_start();
+
 if (!isset($_SESSION['username'])) {
-    echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
 ?>
     ?>
     <html>
@@ -17,7 +17,7 @@ if (!isset($_SESSION['username'])) {
         <ul>
             <a href="cust_main.php">Shop</a>
             <a href="login.php">Login</a>
-            <a href="">Register</a>
+            <a href="login.php?=">Register</a>
                 
         </ul>
     </p>
@@ -87,6 +87,7 @@ if (!isset($_SESSION['username'])) {
         </nav>
     </header>
     <?php
+         echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
         echo "<h1>".$_POST["page"]."</h1>";
     ?>
 
