@@ -28,7 +28,6 @@
     }
     if (!isset($_POST["logout"])){
         ?> 
-    <p>Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
     <div>
     <form action="login.php" method="post">
         <p>Username: <input type="text"  name="username"></p>
@@ -40,6 +39,7 @@
     } else {
 
         ?>
+        <p>Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
         <div>
         <form action="login.php" method="post">
             <p><input type="submit" name="logout_conf" value="Log out" color="blue">
