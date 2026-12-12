@@ -35,12 +35,12 @@ if (!isset($_SESSION['username'])) {
 
 
 <?php
-} else {
+} else /*check if employee or customer?*/{
 ?>
 <html>
     <?php
         top_header();
-        echo '<p align="right"> Welcome '. $_SESSION["username"].'</p>';
+        echo '<p align="left"> Welcome '. $_SESSION["username"].'</p>';
         echo "<h1>".$_POST["page"]."</h1>";
     ?>
 

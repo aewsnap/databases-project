@@ -10,6 +10,9 @@ function connectDB()
 }
 function authenticate_cust($user,$passwrd){
     try {
+        //testing ver.
+        return 1;
+        /*
         $dbh = connectDB();
         $hashed = hash('sha256',$passwrd);
         $stmt = $dbh->prepare('SELECT count(*) FROM customer where username = :username and password_hash = :passwd');
@@ -25,7 +28,7 @@ function authenticate_cust($user,$passwrd){
             $dbh = null;
             return authenticate_emp($user,$passwrd);
         }
-
+        */
     }catch(PDOException $e){
         print "Error!" . $e->getMessage() . "<br/>";
 

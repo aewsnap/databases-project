@@ -10,7 +10,7 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-        <p align="left">
+        <p align="left" color="white">
             Husky Store
         <ul>
             <a href="cust_main.php">Shop</a>
@@ -18,14 +18,14 @@ function top_header(){
             <a href="login.php">Register</a>
                 
         </ul>
-    </p>
+</p>
     </header>
 
 <?php
 } else {
 ?>
 <header>
-    <p align="left">
+    <p align="left" color="white">
             Husky Store
         <nav>
             <!--TODO: need to adjust where things link to / what they do -->
@@ -38,7 +38,7 @@ function top_header(){
             </form>
         </nav>
     </p>
-    </header>
+</header>
 <?php
 }
 }

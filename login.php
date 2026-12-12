@@ -1,8 +1,11 @@
 <?php
     require "db.php";
     require "common.php";
-    if (isset($_POST["logout"])) {
+    if (isset($_POST["logout_conf"])) {
         session_destroy();
+        session_start();
+        header("LOCATION:cust_main.php");
+        return;
     }
     top_header();
 ?>
@@ -23,12 +26,33 @@
             return;
         }
     }
-?> 
+    if (!isset($_POST["logout"])){
+        ?> 
 
-<div>
-<form action="login.php" method="post">
-    <p>Username: <input type="text"  name="username"></p>
-    <p>Input: <input type="password"  name="password"></p>
-    <p><input type="submit" name="login" value="Log in"></p>
-</form>
-</div>
+    <div>
+    <form action="login.php" method="post">
+        <p>Username: <input type="text"  name="username"></p>
+        <p>Input: <input type="password"  name="password"></p>
+        <p><input type="submit" name="login" value="Log in"></p>
+    </form>
+    </div>
+<?php
+    } else {
+
+        ?>
+        <div>
+        <form action="login.php" method="post">
+            <p><input type="submit" name="logout_conf" value="Log out" color="blue">
+            <input type="submit" name="cancel" value="Stay logged in" color="grey">
+            </p>
+        </form>
+        </div>
+    <?php
+        if (isset($_POST["cancel"])){
+            header("LOCATION:cust_main.php");
+            return;
+        }
+    }
+?>
+
+
