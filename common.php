@@ -33,7 +33,10 @@ function top_header(){
                 <input type="submit" name = "page" value="Shop">
                 <input type="submit" name = "page" value="Cart">
                 <input type="submit" name = "page" value="My orders">
-                <input type="submit" name = "page" value="Change password">
+                
+            </form>
+            <form action="login.php" method="post">
+                <input type="submit" name = "reset_pwd" value="Change password">
                 <input type="submit" name = "logout" value="Logout">
             </form>
         </nav>
