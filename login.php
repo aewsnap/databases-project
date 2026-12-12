@@ -9,7 +9,6 @@
     }
     top_header();
 ?>
-<h1>Customer Login</h1>
 
 <?php 
 if (isset($_POST["register"])){
@@ -34,7 +33,8 @@ if (isset($_POST["register"])){
     }
     if (!isset($_POST["logout"])){
         ?> 
-    <div class="grey-box">
+    <h1>Customer Login</h1>
+    <div class="form.box">
     <form action="login.php" method="post">
         <p>Username: <input type="text"  name="username"></p>
         <p>Input: <input type="password"  name="password"></p>
@@ -46,6 +46,7 @@ if (isset($_POST["register"])){
 
         ?>
         <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+        <h1>Logout</h1>
         <div>
         <form action="login.php" method="post">
             <p><input type="submit" name="logout_conf" value="Log out" color="blue">
