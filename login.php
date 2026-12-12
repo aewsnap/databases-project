@@ -1,5 +1,3 @@
-
-<h1>Customer Login</h1>
 <?php
     require "db.php";
     require "common.php";
@@ -8,18 +6,21 @@
     }
     top_header();
 ?>
+<h1>Customer Login</h1>
 <?php 
     if(isset($_POST["login"])){
-        $_SESSION["username"] = $_POST["username"];
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
-        if($auth == 1){
-            header("LOCATION:cust_main.php");
-            return;
-        }elseif($auth == 2){
-            header("LOCATION:emp_main.php");
-            return;
-        }else {
+        if($auth == 0){
             echo '<p style="color:red">incorrect username and password</p>';
+        }else{
+            $_SESSION["username"] = $_POST["username"];
+            $_SESSION["role"] = $auth;
+            if ($_SESSION["role"] == 1){
+                header("LOCATION:cust_main.php");
+            } else {
+                header("LOCATION:emp_main.php");
+            }
+            return;
         }
     }
 ?> 

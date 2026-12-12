@@ -12,8 +12,8 @@ function authenticate_cust($user,$passwrd){
     try {
         $dbh = connectDB();
         $hashed = hash('sha256',$passwrd);
-        $stmt = $dbh->prepare('SELECT count(*) FROM customer where "john" = :username and "hi" = :passwd');
-        $stmt->bindParam(':passwd',$passwrd);
+        $stmt = $dbh->prepare('SELECT count(*) FROM customer where username = :username and password_hash = :passwd');
+        $stmt->bindParam(':passwd',$hashed);
         $stmt->bindParam(':username',$user);
         $result = $stmt->execute();
 
