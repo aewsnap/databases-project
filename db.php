@@ -81,3 +81,20 @@ try {
 };
 ?>
 
+<?php
+function add_customer(){
+
+}
+?>
+
+<?php
+function cust_name($user){
+       $bdh = connectDB();
+       $statement = $dbh->prepare("SELECT first_name, last_name FROM customer WHERE username = :username");
+       $statement->bindParam(":username", $user);
+       $statement->execute();
+       $out =$statement->fetch();
+       return $out["first_name"].' '.$out["last_name"];
+}
+?>
+

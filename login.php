@@ -10,6 +10,12 @@
     top_header();
 ?>
 <h1>Customer Login</h1>
+
+<?php 
+if (isset($_POST["register"])){
+
+}
+?>
 <?php 
     if(isset($_POST["login"])){
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
@@ -28,7 +34,7 @@
     }
     if (!isset($_POST["logout"])){
         ?> 
-    <div>
+    <div class="grey-box">
     <form action="login.php" method="post">
         <p>Username: <input type="text"  name="username"></p>
         <p>Input: <input type="password"  name="password"></p>
@@ -39,7 +45,7 @@
     } else {
 
         ?>
-        <p>Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
+        <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
         <div>
         <form action="login.php" method="post">
             <p><input type="submit" name="logout_conf" value="Log out" color="blue">

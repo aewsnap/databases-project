@@ -42,7 +42,7 @@ if (!isset($_SESSION['username'])) {
         top_header();
         //echo "<h1>".$_POST["page"]."</h1>";
     ?>
-    <p>Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
+    <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
     <h1>
         test header ig
     </h1>
