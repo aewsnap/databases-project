@@ -9,10 +9,10 @@ session_start();
 function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
-    <header class="brand">
-        <nav>
-        <p>
+    <header>
+        <p class="brand">
             Husky Store
+        <nav>
         <ul>
             <a href="cust_main.php">Shop</a>
             <a href="login.php">Login</a>
@@ -26,8 +26,8 @@ function top_header(){
 <?php
 } else {
 ?>
-<header class="brand">
-    <p>
+<header>
+    <p class="brand">
             Husky Store
         <nav>
             <!--TODO: need to adjust where things link to / what they do -->
