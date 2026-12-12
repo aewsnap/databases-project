@@ -41,7 +41,7 @@ if (!isset($_SESSION['username'])) {
     <?php
         top_header();
         echo '<p align="left"> Welcome '. $_SESSION["username"].'</p>';
-        echo "<h1>".$_POST["page"]."</h1>";
+        //echo "<h1>".$_POST["page"]."</h1>";
     ?>
 
     

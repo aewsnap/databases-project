@@ -28,7 +28,7 @@
     }
     if (!isset($_POST["logout"])){
         ?> 
-
+    <p>'Welcome, $_SESSION["username"]'</p>
     <div>
     <form action="login.php" method="post">
         <p>Username: <input type="text"  name="username"></p>
