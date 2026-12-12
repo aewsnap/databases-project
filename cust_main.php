@@ -40,9 +40,12 @@ if (!isset($_SESSION['username'])) {
 <html>
     <?php
         top_header();
-        echo '<p align="left"> Welcome '. $_SESSION["username"].'</p>';
         //echo "<h1>".$_POST["page"]."</h1>";
     ?>
+    <p>Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
+    <h1>
+        test header ig
+    </h1>
 
     
     

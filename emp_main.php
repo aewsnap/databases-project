@@ -1,7 +1,6 @@
 <?php
 require "db.php";
 require "common.php";
-session_start();
 top_header();
 ?>
 <Header>
