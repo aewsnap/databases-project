@@ -110,7 +110,7 @@ function show_cart($user){
             echo "<td>" . $row[0] . "</td>";
             echo "<td>" ."$". $row[1] . "</td>";
             echo "<td>"
-            echo "<form action='cust_main.php?cart=show' method='post'>"
+            echo "<form action='cust_main.php?cart=show' method='post'>";
             echo "<input type='number' name='amount' value='".$row[2]."'>";
             echo "<button type='submit' name='update' value='".$row[0]."'>";
             echo "</form>";
