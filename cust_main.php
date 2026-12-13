@@ -21,12 +21,12 @@ if (isset($_SESSION["username"])) {
     }
     if (isset($_POST["order"])){
         //placeholder order number!!!!!!!!!!!!!!!
-        echo "<p class='msg ok'>Thank you! Your order number is ".1.".</p>";
+        echo "<p class='msg ok'>Thank you! Your order number is ".".</p>";
     
     }
     if (isset($_POST["outofstock"])){
         //placeholder values for specific items
-        echo "<p class='warn'>Not enough stock for "."itemname".": only ".0." left. please update or remove this item. Nothing was charged and no order was created.</p>";
+        echo "<p class='warn'>Not enough stock for "."itemname".": only 0"." left. please update or remove this item. Nothing was charged and no order was created.</p>";
     
     }
 } else if (isset($_SESSION["signout"])){
