@@ -3,8 +3,12 @@
 require "db.php";
 require "common.php";
 //start session
+top_header();
 if (!isset($_SESSION['username'])) {
-    top_header();
+    ?>
+    <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <?php
+}
 ?>
     <html>
     
@@ -23,11 +27,16 @@ if (!isset($_SESSION['username'])) {
         </p>
     </form>
     <!-- //line underneath with link to login page -->
+     <?php
+     if (!isset($_SESSION['username'])) {
+    ?>
     <p>
         <a href="login.php">Log in</a>
         to add products to your cart.
     </p>
     <?php
+    }
+    //need to make it so that the table shows additional cols when signed in
     show_table();
     ?>
     
@@ -42,7 +51,7 @@ if (!isset($_SESSION['username'])) {
         top_header();
         //echo "<h1>".$_POST["page"]."</h1>";
     ?>
-    <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    
     <h1>
         test header ig
     </h1>
