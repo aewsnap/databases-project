@@ -1,12 +1,15 @@
 <!DOCTYPE html>
+<main>
 <?php
 require "db.php";
 require "common.php";
 //start session
 top_header();
+
 //make it so that the shopping page shows up if signed in or out, but can go away to show the cart and other tabs within cust_m,ain
 if (isset($_SESSION["username"])) {
     ?>
+    
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
     <?php
 } else if (isset($_SESSION["signout"])){
@@ -45,20 +48,15 @@ if (isset($_SESSION["username"])) {
     show_table();
     ?>
     
-</html>
+
 
 
 <?php
 if ($_SESSION["role"] === 1) /*check if employee or customer?*/{
 ?>
-<html>
-    <?php
-        top_header();
-        //echo "<h1>".$_POST["page"]."</h1>";
-    ?>
     
     <h1>
-        test header ig
+        
     </h1>
 
     
@@ -66,3 +64,5 @@ if ($_SESSION["role"] === 1) /*check if employee or customer?*/{
 <?php
 }
 ?>
+</main>
+</html>

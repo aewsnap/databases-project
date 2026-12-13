@@ -33,7 +33,7 @@ if (isset($_POST["register"])){
             return;
         }
     }
-    if (!isset($_POST["logout"])){
+    if (!isset($_GET["logout"])){
         ?> 
     <h1>Customer Login</h1>
     <form class="box" action="login.php" method="post">

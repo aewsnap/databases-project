@@ -15,8 +15,8 @@ function top_header(){
         <nav>
         <ul>
             <a href="cust_main.php">Shop</a>
-            <a href="login.php">Login</a>
-            <a href="login.php">Register</a>
+            <a href="login.php?">Login</a>
+            <a href="login.php?form=reg">Register</a>
                 
         </ul>
         </nav>
@@ -30,17 +30,19 @@ function top_header(){
     <p class="brand">
             Husky Store
         <nav>
+            <ul>
             <!--TODO: need to adjust where things link to / what they do -->
-            <form action="cust_main.php" method="post">
-                <input type="submit" name = "page" value="Shop">
-                <input type="submit" name = "page" value="Cart">
-                <input type="submit" name = "page" value="My orders">
-                
+                <a href="cust_main.php">Shop</a>
+                <a href="cust_main.php">Cart</a>
+                <a href="cust_main.php">My orders</a>
+                <a href="login.php">Change password</a>
+                <a href="login.php?logout=ask">Logout</a>
             </form>
             <form action="login.php" method="post">
                 <input type="submit" name = "reset_pwd" value="Change password">
                 <input type="submit" name = "logout" value="Logout">
             </form>
+            </ul>
         </nav>
     </p>
 </header>
