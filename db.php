@@ -43,9 +43,9 @@ function authenticate_emp($user,$passwrd){
         $stmt = $dbh->prepare('SELECT count(*) FROM employee where username = :username and password_hash = :passwd');
         $stmt->bindParam(':passwd',$hashed);
         $stmt->bindParam(':username',$user);
-        $stmt->execute();
-        $result = $stmt->fetch();
-
+       $stmt->execute();
+        $result= $stmt->fetch();
+        $result= (int) $result[0];
         if($result > 0){
             $row=$stmt->fetch();
             $dbh = null;
@@ -95,6 +95,7 @@ function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
         $check->bindParam(":user", $user);
         $check->execute();
         $out=$check->fetch();
+        $out= (int) $out[0];
         if ($out != 0){
             $dbh = null;
             return false;
@@ -150,9 +151,9 @@ function get_prod_id($name){
     $statement = $dbh->prepare("SELECT product_id FROM products WHERE product_name = :name");
     $statement->bindParam(":name", $name);
     $statement->execute();
-    $out = $statement->fetchAll();
+    $out = $statement->fetch();
     $dbh = null;
-    return $out;
+    return $out[0];
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
@@ -171,9 +172,9 @@ function get_prod_name($id){
     $statement = $dbh->prepare("SELECT product_name FROM products WHERE product_id = :id");
     $statement->bindParam(":id", $id);
     $statement->execute();
-    $out =  $statement->fetchAll();
+    $out =  $statement->fetch();
     $dbh = null;
-    return $out;
+    return $out[0];
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
