@@ -105,7 +105,7 @@ function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
         //get product name, description, price and no. in stock
         //this needs to change to not include id once joel changes database to be autoincrement
         $statement = $dbh->prepare("INSERT INTO customer 
-        (customer_id, username, address, first_name, last_name, password_hash, email) VALUES (1, :user, :address, :first, :last, :pass, :email)");
+        (username, address, first_name, last_name, password_hash, email) VALUES (:user, :address, :first, :last, :pass, :email)");
         $statement->bindParam(":user", $user);
         $statement->bindParam(":address", $address);
         $statement->bindParam(":first", $first);
