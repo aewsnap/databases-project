@@ -10,30 +10,32 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-        <element class="brand">
-            Husky Store
+    <p>
+        <element class="brand">Husky Store
+        </element>
         <nav>
             <a href="cust_main.php"> Shop </a>
             <a href="login.php"> Login </a>
             <a href="login.php?form=reg"> Register </a>
         </nav>
-</element>
+    </p>
     </header>
 
 <?php
 } else {
 ?>
 <header>
-    <element class="brand">
-            Husky Store
-        <nav>
-            <a href="cust_main.php"> Shop </a>
-            <a href="cust_main.php?cart=show"> Cart </a>
-            <a href="cust_main.php?orders=show"> My orders </a>
-            <a href="login.php?form=pass"> Change password </a>
-            <a href="login.php?logout=ask"> Logout </a>
-        </nav>
-</element>
+<p>
+    <element class="brand">Husky Store
+    </element>
+    <nav>
+        <a href="cust_main.php"> Shop </a>
+        <a href="cust_main.php?cart=show"> Cart </a>
+        <a href="cust_main.php?orders=show"> My orders </a>
+        <a href="login.php?form=pass"> Change password </a>
+        <a href="login.php?logout=ask"> Logout </a>
+    </nav>
+</p>
 </header>
 <?php
 }
