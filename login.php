@@ -4,6 +4,7 @@
     if (isset($_POST["logout_conf"])) {
         session_destroy();
         session_start();
+        $_SESSION["signout"] = 1;
         header("LOCATION:cust_main.php");
         return;
     }
@@ -23,6 +24,7 @@ if (isset($_POST["register"])){
         }else{
             $_SESSION["username"] = $_POST["username"];
             $_SESSION["role"] = $auth;
+            $_SESSION["signout"] = null;
             if ($_SESSION["role"] == 1){
                 header("LOCATION:cust_main.php");
             } else {

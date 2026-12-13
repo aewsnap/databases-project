@@ -4,9 +4,14 @@ require "db.php";
 require "common.php";
 //start session
 top_header();
-if (!isset($_SESSION['username'])) {
+//make it so that the shopping page shows up if signed in or out, but can go away to show the cart and other tabs within cust_m,ain
+if (!isset($_SESSION["username"])) {
     ?>
-    <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <?php
+} else if (isset($_SESSION["signout"])){
+    ?>
+    <p class="msg ok">You have been logged out.</p>
     <?php
 }
 ?>
@@ -28,7 +33,7 @@ if (!isset($_SESSION['username'])) {
     </form>
     <!-- //line underneath with link to login page -->
      <?php
-     if (!isset($_SESSION['username'])) {
+     if (!isset($_SESSION["username"])) {
     ?>
     <p>
         <a href="login.php">Log in</a>
@@ -44,7 +49,7 @@ if (!isset($_SESSION['username'])) {
 
 
 <?php
-} else /*check if employee or customer?*/{
+if ($_SESSION["role"] === 1) /*check if employee or customer?*/{
 ?>
 <html>
     <?php
