@@ -19,7 +19,7 @@ function authenticate_cust($user,$passwrd){
         $stmt->bindParam(':username',$user);
         $stmt->execute();
         $result= $stmt->fetch();
-
+        $result= (int) $result[0];
         if($result > 0){
             $row=$stmt->fetch();
             $dbh = null;
