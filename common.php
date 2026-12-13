@@ -19,7 +19,7 @@ function top_header(){
     </header>
 
 <?php
-} else {
+} else if ($_SESSION["role"] == 1) {
 ?>
 <header>
     <a class="brand" href="cust_main.php">Husky Store</a>
@@ -28,6 +28,16 @@ function top_header(){
         <a href="cust_main.php?cart=show"> Cart </a>
         <a href="cust_main.php?orders=show"> My orders </a>
         <a href="login.php?form=pass"> Change password </a>
+        <a href="login.php?logout=ask"> Logout </a>
+    </nav>
+</header>
+<?php
+} else if ($_SESSION["role"] == 2) {
+    ?>
+<header>
+    <a class="brand" href="emp_main.php">Husky Store</a>
+    <nav>
+        <a href="cust_main.php"> Products </a>
         <a href="login.php?logout=ask"> Logout </a>
     </nav>
 </header>

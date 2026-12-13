@@ -9,6 +9,10 @@
         header("LOCATION:cust_main.php");
         return;
     } else if (isset($_POST["cancel"])){
+        if ($_SESSION["role"] == 2){
+            header("LOCATION:emp_main.php");
+            return; 
+        }
         header("LOCATION:cust_main.php");
         return;
     }
