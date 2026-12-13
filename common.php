@@ -136,5 +136,5 @@ function show_cart($user){
         echo "</tr>";
         echo "</table>";
     }
-}   
+};
 ?>

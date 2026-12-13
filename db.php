@@ -239,7 +239,7 @@ function find_cart($user){
     try {
     $dbh = connectDB();
     //get product name, description, price and no. in stock
-    
+    $user = get_cust_id($user);
     $statement = $dbh->prepare("SELECT p.product_name as 'Product', p.price as 'Price', sc.quantity as 'Quantity', (p.price * sc.quantity) AS Subtotal FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id");
     $statement->bindParam(":customer_id", $user);
     $statement->execute();
