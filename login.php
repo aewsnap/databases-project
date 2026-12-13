@@ -29,17 +29,17 @@ if (isset($_POST["created"])){
     if(isset($_POST["login"])){
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
         if($auth == 0){
-            echo '<p style="color:red">incorrect username and password</p>';
+            echo '<p class="warn">Incorrect username and password</p>';
         }else{
             $_SESSION["username"] = $_POST["username"];
             $_SESSION["role"] = $auth;
             $_SESSION["signout"] = null;
             if ($_SESSION["role"] == 1){
-                //header("LOCATION:cust_main.php");
+                header("LOCATION:cust_main.php");
             } else {
-                //header("LOCATION:emp_main.php");
+                header("LOCATION:emp_main.php");
             }
-            //return;
+            return;
         }
     }
     if (!isset($_GET["form"]) && !isset($_GET["logout"])){
@@ -109,8 +109,19 @@ if (isset($_POST["created"])){
         }
         if (isset($_POST["changepass"])){
             //update password then go back
-            header("LOCATION:cust_main.php");
-            return;
+            if ($_POST["conf"] != $_POST["newpass"]){
+                //placeholder values for specific items
+                echo "<p class='warn'>New password does not match.</p>";
+            } else {
+                $update = change_password($_SESSION["username"], $_POST["current"], $_POST["newpass"], $_POST["conf"]);
+            }
+            if ($update){
+                header("LOCATION:cust_main.php");
+                return;
+            } else {
+                header("LOCATION:login.php?form=pass");
+                return;
+            }
         }
     ?>
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>

@@ -122,6 +122,38 @@ function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
 };
 ?>
 
+
+
+<?php
+function change_password($user, $curr, $new, $conf){
+    if ($new != $conf){
+        return false;
+    }
+    if (authenticate_cust($user,$curr) == 0){
+        return false;
+    }
+    try {
+        $dbh = connectDB();
+        
+        $curr_hashed = hash('sha256',$curr);
+        $new_hashed = hash('sha256', $new);
+        //get product name, description, price and no. in stock
+        //this needs to change to not include id once joel changes database to be autoincrement
+        $statement = $dbh->prepare("UPDATE customer SET password_hash = :new
+        WHERE username = :user and password_hash = :current");
+        $statement->bindParam(":user", $user);
+        $statement->bindParam(":new", $new_hashed);
+        $statement->bindParam(":current", $curr_hashed);
+        $statement->execute();
+        $dbh = null;
+        return true;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+?>
+
 <?php
 function cust_name($user){
         
