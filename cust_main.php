@@ -48,8 +48,8 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     }
     //need to make it so that the table shows additional cols when signed in
     show_table();
-} else if (isset($_GET["cart"] && isset($_SESSION["username"]))){
-    
+} else if (isset($_GET["cart"]) && isset($_SESSION["username"]))){
+
 }
 ?>
 </main>
