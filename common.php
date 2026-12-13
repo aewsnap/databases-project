@@ -13,12 +13,9 @@ function top_header(){
         <p class="brand">
             Husky Store
         <nav>
-        <ul>
             <a href="cust_main.php"> Shop </a>
             <a href="login.php?"> Login </a>
             <a href="login.php?form=reg"> Register </a>
-                
-        </ul>
         </nav>
 </p>
     </header>
@@ -30,14 +27,12 @@ function top_header(){
     <p class="brand">
             Husky Store
         <nav>
-            <ul>
             <!--TODO: need to adjust where things link to / what they do -->
-                <a href="cust_main.php"> Shop </a>
-                <a href="cust_main.php"> Cart </a>
-                <a href="cust_main.php"> My orders </a>
-                <a href="login.php"> Change password </a>
-                <a href="login.php?logout=ask"> Logout </a>
-            </ul>
+            <a href="cust_main.php"> Shop </a>
+            <a href="cust_main.php"> Cart </a>
+            <a href="cust_main.php"> My orders </a>
+            <a href="login.php"> Change password </a>
+            <a href="login.php?logout=ask"> Logout </a>
         </nav>
     </p>
 </header>
