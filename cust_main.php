@@ -6,7 +6,8 @@ require "common.php";
 //start session
 top_header();
 
-//make it so that the shopping page shows up if signed in or out, but can go away to show the cart and other tabs within cust_m,ain
+//make it so that the shopping page shows up if signed in or out, but can go away to show the cart and other tabs within cust_main
+
 if (isset($_SESSION["username"])) {
     ?>
     
@@ -17,7 +18,8 @@ if (isset($_SESSION["username"])) {
     <p class="msg ok">You have been logged out.</p>
     <?php
 }
-?>
+if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
+    ?>
     <html>
     
         <h1> Shop by category </h1>
@@ -46,22 +48,8 @@ if (isset($_SESSION["username"])) {
     }
     //need to make it so that the table shows additional cols when signed in
     show_table();
-    ?>
+} else if (isset($_GET["cart"] && isset($_SESSION["username"]))){
     
-
-
-
-<?php
-if ($_SESSION["role"] === 1) /*check if employee or customer?*/{
-?>
-    
-    <h1>
-        
-    </h1>
-
-    
-    
-<?php
 }
 ?>
 </main>

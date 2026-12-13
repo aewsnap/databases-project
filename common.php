@@ -10,31 +10,31 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-        <element class="brand">
+        <p class="brand">
             Husky Store
         <nav>
             <a href="cust_main.php"> Shop </a>
-            <a href="login.php?"> Login </a>
+            <a href="login.php"> Login </a>
             <a href="login.php?form=reg"> Register </a>
         </nav>
-</element>
+        </p>
     </header>
 
 <?php
 } else {
 ?>
 <header>
-    <element class="brand">
+    <p class="brand">
             Husky Store
         <nav>
             <!--TODO: need to adjust where things link to / what they do -->
             <a href="cust_main.php"> Shop </a>
-            <a href="cust_main.php"> Cart </a>
-            <a href="cust_main.php"> My orders </a>
-            <a href="login.php"> Change password </a>
+            <a href="cust_main.php?cart=show"> Cart </a>
+            <a href="cust_main.php?orders=show"> My orders </a>
+            <a href="login.php?form=pass"> Change password </a>
             <a href="login.php?logout=ask"> Logout </a>
         </nav>
-</element>
+</p>
 </header>
 <?php
 }
@@ -76,6 +76,40 @@ function show_table(){
                 "</td>";
                 echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
             }
+            echo "</tr>";
+        }
+        echo "</table>";
+    }
+}   
+?>
+
+<?php
+function show_cart($user){
+    //what shows in table when logged out
+    if (isset($_GET["cart"])){
+        $products = find_cart($user);
+        ?>
+        <table>
+            <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            </tr>
+        <?php
+        
+        foreach ($products as $row) {
+
+        //add the next row
+            echo "<tr>";
+        //add each col in the row
+            echo "<td>" . $row[0] . "</td>";
+            echo "<td>" ."$". $row[1] . "</td>";
+            echo "<td>"."<input type='number' name='amount' value='".$row[2]."'>"."</td>";
+            echo "<td>"."<input type='button' name='update' value='Update'>"."</td>";
+            echo "<td>" . $row[3] . "</td>";
+            
+            echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
             echo "</tr>";
         }
         echo "</table>";
