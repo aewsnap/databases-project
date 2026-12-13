@@ -217,8 +217,6 @@ function get_prod_name($id){
 
 <?php 
 function find_cart($user){
-    return [];
-    /*
     try {
     $dbh = connectDB();
     //get product name, description, price and no. in stock
@@ -233,6 +231,6 @@ function find_cart($user){
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
-}*/
+}
 };
 ?>

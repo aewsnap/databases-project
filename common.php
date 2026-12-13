@@ -106,7 +106,7 @@ function show_cart($user){
             <th>Subtotal</th>
             </tr>
         <?php
-        /*commented out for testing
+        //commented out for testing
         foreach ($products as $row) {
 
         //add the next row
@@ -127,7 +127,7 @@ function show_cart($user){
             echo "</form>";
             echo "</td>";
             echo "</tr>";
-        }*/
+        }
         echo "<tr>";
         echo "<td>Total (prices are final at checkout)</td>";
         echo "<td></td>";
