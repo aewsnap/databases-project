@@ -28,6 +28,7 @@ if (isset($_POST["created"])){
 <?php 
     if(isset($_POST["login"])){
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
+        echo "info: ".$_POST["username"]." ".$_POST["password"];
         if($auth == 0){
             echo '<p style="color:red">incorrect username and password</p>';
         }else{
@@ -35,11 +36,11 @@ if (isset($_POST["created"])){
             $_SESSION["role"] = $auth;
             $_SESSION["signout"] = null;
             if ($_SESSION["role"] == 1){
-                header("LOCATION:cust_main.php");
+                //header("LOCATION:cust_main.php");
             } else {
-                header("LOCATION:emp_main.php");
+                //header("LOCATION:emp_main.php");
             }
-            return;
+            //return;
         }
     }
     if (!isset($_GET["form"]) && !isset($_GET["logout"])){

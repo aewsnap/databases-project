@@ -11,11 +11,10 @@ function connectDB()
 function authenticate_cust($user,$passwrd){
     try {
         
-        
         $dbh = connectDB();
         $hashed = hash('sha256',$passwrd);
         $stmt = $dbh->prepare('SELECT count(*) FROM customer where username = :username and password_hash = :passwd');
-        $stmt->bindParam(':passwd',$hashed);
+        $stmt->bindParam(':passwd', $hashed);
         $stmt->bindParam(':username',$user);
         $result = $stmt->execute();
 
@@ -121,7 +120,7 @@ function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
 function cust_name($user){
         
     try{
-       $bdh = connectDB();
+       $dbh = connectDB();
        $statement = $dbh->prepare("SELECT first_name, last_name FROM customer WHERE username = :username");
        $statement->bindParam(":username", $user);
        $statement->execute();
