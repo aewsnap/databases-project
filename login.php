@@ -28,7 +28,7 @@ if (isset($_POST["created"])){
 <?php 
     if(isset($_POST["login"])){
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
-        echo "info: ".$_POST["username"]." ".$_POST["password"];
+        echo "info: ".$auth.$_POST["username"]." ".$_POST["password"];
         if($auth == 0){
             echo '<p style="color:red">incorrect username and password</p>';
         }else{
