@@ -63,7 +63,7 @@ if (isset($_POST["issue"])){
         </form>
 <?php
 //show the registration form
-    } else if (isset($_GET["form"]) && $_GET["form"] = "reg"){
+    } else if (isset($_GET["form"]) && $_GET["form"] === "reg"){
         //needs sql functions
         ?>
         <h1>Create an account</h1>
@@ -86,7 +86,7 @@ if (isset($_POST["issue"])){
             <button class="secondary" type="submit" name="stopreg" value="cancel">Cancel</button>
         </form>
     <?php
-    } else if (isset($_GET["form"]) && $_GET["form"] = "pass"){
+    } else if (isset($_GET["form"]) && $_GET["form"] === "pass"){
         //needs sql functions
         ?>
         <form class="box" action="login.php?form=pass" method="post">

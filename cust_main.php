@@ -68,7 +68,10 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     echo "<h1> Your shopping cart </h1>";
     show_cart($_SESSION["username"]);
     ?>
-    <form method="post" action="cust_main.php"
+    <form method="post" action="cust_main.php?cart=show">
+        <button type="submit" name="checkout" value="checkout">Check out</button>
+        <button class="secondary" type="submit" name="shop" value="stay">Continue shopping</button>
+    </form>
     <?php
 
 } else if (isset($_GET["orders"]) && isset($_SESSION["username"])){
