@@ -201,7 +201,7 @@ function get_cust_id($name){
     $dbh = connectDB();
     //get product name, description, price and no. in stock
     
-    $statement = $dbh->prepare("SELECT customer_id FROM customer WHERE customer_name = :name");
+    $statement = $dbh->prepare("SELECT customer_id FROM customer WHERE username = :name");
     $statement->bindParam(":name", $name);
     $statement->execute();
     $out = $statement->fetch();
