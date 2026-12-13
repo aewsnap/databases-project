@@ -196,7 +196,7 @@ function get_prod_id($name){
 
 
 <?php
-function get_prod_id($name){
+function get_cust_id($name){
     try {
     $dbh = connectDB();
     //get product name, description, price and no. in stock
