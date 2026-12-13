@@ -37,11 +37,6 @@ function top_header(){
                 <a href="cust_main.php">My orders</a>
                 <a href="login.php">Change password</a>
                 <a href="login.php?logout=ask">Logout</a>
-            </form>
-            <form action="login.php" method="post">
-                <input type="submit" name = "reset_pwd" value="Change password">
-                <input type="submit" name = "logout" value="Logout">
-            </form>
             </ul>
         </nav>
     </p>
