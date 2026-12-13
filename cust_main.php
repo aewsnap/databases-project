@@ -5,7 +5,7 @@ require "common.php";
 //start session
 top_header();
 //make it so that the shopping page shows up if signed in or out, but can go away to show the cart and other tabs within cust_m,ain
-if (!isset($_SESSION["username"])) {
+if (isset($_SESSION["username"])) {
     ?>
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
     <?php
