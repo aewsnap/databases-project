@@ -14,9 +14,9 @@ function top_header(){
             Husky Store
         <nav>
         <ul>
-            <a href="cust_main.php">Shop</a>
-            <a href="login.php?">Login</a>
-            <a href="login.php?form=reg">Register</a>
+            <a href="cust_main.php"> Shop </a>
+            <a href="login.php?"> Login </a>
+            <a href="login.php?form=reg"> Register </a>
                 
         </ul>
         </nav>
@@ -32,11 +32,11 @@ function top_header(){
         <nav>
             <ul>
             <!--TODO: need to adjust where things link to / what they do -->
-                <a href="cust_main.php">Shop</a>
-                <a href="cust_main.php">Cart</a>
-                <a href="cust_main.php">My orders</a>
-                <a href="login.php">Change password</a>
-                <a href="login.php?logout=ask">Logout</a>
+                <a href="cust_main.php"> Shop </a>
+                <a href="cust_main.php"> Cart </a>
+                <a href="cust_main.php"> My orders </a>
+                <a href="login.php"> Change password </a>
+                <a href="login.php?logout=ask"> Logout </a>
             </ul>
         </nav>
     </p>
@@ -58,8 +58,16 @@ function show_table(){
             <th>Description</th>
             <th>Price</th>
             <th>In stock</th>
+            <?php
+            if (isset($_SESSION["username"])){
+                ?>
+                <th>Add to cart</th>
+                <?php
+            }
+            ?>
             </tr>
         <?php
+        
         foreach ($products as $row) {
         //add the next row
             echo "<tr>";
@@ -68,6 +76,11 @@ function show_table(){
             echo "<td>" . $row[1] . "</td>";
             echo "<td>" . $row[2] . "</td>";
             echo "<td>" . $row[3] . "</td>";
+            if (isset($_SESSION["username"])){
+                echo "<td>"."<input type='number' name='amount' value='1'>".
+                "</td>";
+                echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
+            }
             echo "</tr>";
         }
         echo "</table>";
