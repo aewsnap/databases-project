@@ -63,7 +63,7 @@ function authenticate_emp($user,$passwrd){
 ?>
 
 <?php
-function product_table()
+function product_table($category)
 {
 //connect to database
 //retrieve the data and display
