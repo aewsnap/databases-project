@@ -175,8 +175,7 @@ function cust_name($user){
 
 <?php
 function get_prod_id($name){
-        return 1;
-        /*
+
     try {
     $dbh = connectDB();
     //get product name, description, price and no. in stock
@@ -190,7 +189,7 @@ function get_prod_id($name){
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
-}*/
+}
 };
 ?>
 
@@ -260,6 +259,7 @@ function add_to_cart($user, $product, $quantity){
     try {
         $dbh = connectDB();
         $user = get_cust_id($user);
+        $product = get_prod_id($product);
         $statement = $dbh->prepare("INSERT INTO shopping_cart 
         (customer_id, product_id, quantity) VALUES (:user, :product, :quantity)");
         $statement->bindParam(":user", $user);
