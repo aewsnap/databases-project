@@ -10,8 +10,7 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-        <element class="brand">Husky Store
-        </element>
+        <a class="brand" href="cust_main.php">Husky Store</a>
         <nav>
             <a href="cust_main.php"> Shop </a>
             <a href="login.php"> Login </a>
@@ -23,8 +22,7 @@ function top_header(){
 } else {
 ?>
 <header>
-    <element class="brand">Husky Store
-    </element>
+    <a class="brand" href="cust_main.php">Husky Store</a>
     <nav>
         <a href="cust_main.php"> Shop </a>
         <a href="cust_main.php?cart=show"> Cart </a>
