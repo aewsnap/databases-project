@@ -10,7 +10,6 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-    <p>
         <element class="brand">Husky Store
         </element>
         <nav>
@@ -18,14 +17,12 @@ function top_header(){
             <a href="login.php"> Login </a>
             <a href="login.php?form=reg"> Register </a>
         </nav>
-    </p>
     </header>
 
 <?php
 } else {
 ?>
 <header>
-<p>
     <element class="brand">Husky Store
     </element>
     <nav>
@@ -35,7 +32,6 @@ function top_header(){
         <a href="login.php?form=pass"> Change password </a>
         <a href="login.php?logout=ask"> Logout </a>
     </nav>
-</p>
 </header>
 <?php
 }
