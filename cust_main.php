@@ -69,6 +69,10 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
         header("LOCATION:cust_main.php?orders=show&added=true");
         return;
     }
+    if (isset($_POST["shop"])){
+        header("LOCATION:cust_main.php?");
+        return;
+    }
     if (isset($_POST["update"])){
         if (false/*check the post var amount to see if it changed, needs a db function*/){
             echo "<p class='msg ok'>The quantity was updated.</p>";
