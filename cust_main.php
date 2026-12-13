@@ -46,9 +46,10 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
         <p>Category
             <select name="category">
                 <option value="grocery">Grocery</option>
-                <option value="tech">Technology</option>
+                <option value="technology">Technology</option>
                 <option value="stationary">Stationary</option>
                 <option value="hygiene">Hygiene</option>
+                <option value="toilet tress">Toiletrees</option>
             <input type="submit" name="products" value="Show products">
         </p>
     </form>
