@@ -10,9 +10,8 @@ function connectDB()
 }
 function authenticate_cust($user,$passwrd){
     try {
-        //testing ver.
-        return 1;
-        /*
+        
+        
         $dbh = connectDB();
         $hashed = hash('sha256',$passwrd);
         $stmt = $dbh->prepare('SELECT count(*) FROM customer where username = :username and password_hash = :passwd');
@@ -28,7 +27,7 @@ function authenticate_cust($user,$passwrd){
             $dbh = null;
             return authenticate_emp($user,$passwrd);
         }
-        */
+        
     }catch(PDOException $e){
         print "Error!" . $e->getMessage() . "<br/>";
 
@@ -72,8 +71,8 @@ try {
     $statement = $dbh->prepare("SELECT product_name as 'Product', item_description as 'Description', price as 'Price', stock as 'In stock' FROM products WHERE category = :category ORDER BY product_id asc");
     $statement->bindParam(":category", $category);
     $statement->execute();
+    $dbh = null;
     return $statement->fetchAll();
-    //TODO: $dbh = null;
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
@@ -82,23 +81,58 @@ try {
 ?>
 
 <?php
-function add_customer(){
-
-}
+function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
+    if ($pass != $cpass){
+        return false;
+    }
+    try {
+        $dbh = connectDB();
+        //check if username exists
+        $check = $dbh->prepare("SELECT COUNT(*) FROM customer WHERE username = :user");
+        $check->bindParam(":user", $user);
+        $check->execute();
+        $out=$check->fetch();
+        if ($out != 0){
+            $dbh = null;
+            return false;
+        }
+        
+        $hashed = hash('sha256',$pass);
+        //get product name, description, price and no. in stock
+        $statement = $dbh->prepare("INSERT INTO customer 
+        (username, address, first_name, last_name, password_hash, email) VALUES (:user, :address, :first, :last, :pass, :email)");
+        $statement->bindParam(":user", $user);
+        $statement->bindParam(":address", $address);
+        $statement->bindParam(":first", $first);
+        $statement->bindParam(":last", $last);
+        $statement->bindParam(":pass", $hashed);
+        $statement->bindParam(":email", $email);
+        $statement->execute();
+        $dbh = null;
+        return true;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
 ?>
 
 <?php
 function cust_name($user){
-        return "Testing john";
-        /*
+        
+    try{
        $bdh = connectDB();
        $statement = $dbh->prepare("SELECT first_name, last_name FROM customer WHERE username = :username");
        $statement->bindParam(":username", $user);
        $statement->execute();
        $out =$statement->fetch();
+       $dbh = null;
        return $out["first_name"].' '.$out["last_name"];
-       */
-}
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+     }
+};
 ?>
 
 
@@ -113,8 +147,9 @@ function get_prod_id($name){
     $statement = $dbh->prepare("SELECT product_id FROM products WHERE product_name = :name");
     $statement->bindParam(":name", $name);
     $statement->execute();
-    return $statement->fetchAll();
-    //TODO: $dbh = null;
+    $out = $statement->fetchAll();
+    $dbh = null;
+    return $out;
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
@@ -133,8 +168,9 @@ function get_prod_name($id){
     $statement = $dbh->prepare("SELECT product_name FROM products WHERE product_id = :id");
     $statement->bindParam(":id", $id);
     $statement->execute();
-    return $statement->fetchAll();
-    //TODO: $dbh = null;
+    $out =  $statement->fetchAll();
+    $dbh = null;
+    return $out;
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
@@ -153,8 +189,10 @@ function find_cart($user){
     $statement = $dbh->prepare("SELECT p.product_name as 'Product', p.price as 'Price', sc.quantity as 'Quantity', (p.price * sc.quantity) AS Subtotal FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id");
     $statement->bindParam(":customer_id", $user);
     $statement->execute();
-    return $statement->fetchAll();
-    //TODO: $dbh = null;
+    $out = $statement->fetchAll();
+    $dbh = null;
+    return $out;
+    
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();

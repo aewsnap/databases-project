@@ -16,22 +16,13 @@
 ?>
 
 <?php 
-//checks for registration statuses messages
-if (isset($_POST["taken"])){
-    
-    echo "<p class='warn'>That username is already taken.</p>";
-    
-}
+
 if (isset($_POST["created"])){
     //placeholder order number!!!!!!!!!!!!!!!
     echo "<p class='msg ok'>Your account was created. Please log in.</p>";
 
 }
-if (isset($_POST["issue"])){
-    //placeholder values for specific items
-    echo "<p class='warn'>The two passwords do not match.</p>";
 
-}
 
 ?>
 <?php 
@@ -65,9 +56,32 @@ if (isset($_POST["issue"])){
 //show the registration form
     } else if (isset($_GET["form"]) && $_GET["form"] === "reg"){
         //needs sql functions
+        if (isset($_POST["stopreg"])){
+            //go back
+            header("LOCATION:login.php");
+            return;
+        }
+        if (isset($_POST["create"])){
+            //check for status messages
+            if ($_POST["password"] != $_POST["cpassword"]){
+                //placeholder values for specific items
+                echo "<p class='warn'>The two passwords do not match.</p>";
+            } else{
+                $result = add_cust($_POST["username"], $_POST["password"],$_POST["cpassword"],$_POST["firstname"],$_POST["lastname"],$_POST["email"],$_POST["address"]);
+                if($result){
+                    //on success, redirect
+                    header("LOCATION:login.php");
+                    return;
+                } else {
+                 echo "<p class='warn'>That username is already taken.</p>";    
+                }
+            }
+            
+            
+        }
         ?>
         <h1>Create an account</h1>
-        <form class="box" action="login.php" method="post">
+        <form class="box" action="login.php?form=reg" method="post">
             <label for="username">Username </label>
             <p><input type="text" id="username" name="username"></p>
             <label for="password">Password </label>
@@ -88,6 +102,16 @@ if (isset($_POST["issue"])){
     <?php
     } else if (isset($_GET["form"]) && $_GET["form"] === "pass"){
         //needs sql functions
+        if (isset($_POST["nochange"])){
+            //go back
+            header("LOCATION:cust_main.php");
+            return;
+        }
+        if (isset($_POST["changepass"])){
+            //update password then go back
+            header("LOCATION:cust_main.php");
+            return;
+        }
     ?>
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
     <h1>Change password</h1>
