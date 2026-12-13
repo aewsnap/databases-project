@@ -82,7 +82,8 @@ if (isset($_POST["issue"])){
             <p><input type="text" id="email" name="email"></p>
             <label for="address">Shipping address </label>
             <p><input type="text" id="address" name="address"></p>
-            <p><input type="submit" name="create" value="Register">
+            <p>
+                <button type="submit" name="create" value="new_user">Register</button>
                 <input type="submit" name="stopreg" value="Cancel">
             </p>
         </form>

@@ -71,7 +71,7 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     <form method="post" action="cust_main.php"
     <?php
 
-} else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
+} else if (isset($_GET["orders"]) && isset($_SESSION["username"])){
     echo "<h1> My orders </h1>";
 }
 ?>
