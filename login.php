@@ -83,7 +83,7 @@ if (isset($_POST["issue"])){
             <label for="address">Shipping address </label>
             <p><input type="text" id="address" name="address"></p>
             <button type="submit" name="create" value="new_user">Register</button>
-            <input type="submit" name="stopreg" value="Cancel">
+            <button class="secondary" type="submit" name="stopreg" value="cancel">Cancel</button>
         </form>
     <?php
     } else if (isset($_GET["form"]) && $_GET["form"] = "pass"){
@@ -104,9 +104,8 @@ if (isset($_POST["issue"])){
         <h1>Logout</h1>
         <div>
         <form action="login.php" method="post">
-            <p><input type="submit" name="logout_conf" value="Log out" color="blue">
-            <input type="submit" name="cancel" value="Stay logged in" color="grey">
-            </p>
+            <button type="submit" name="logout_conf" value="conf">Log out</button>
+            <button class="secondary" type="submit" name="cancel" value="cancel">Stay logged in</button>
         </form>
         </div>
     <?php

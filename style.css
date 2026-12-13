@@ -8,7 +8,7 @@ color: var(--ink); background: #fff; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px;
 background: var(--accent); }
 header a { color: #fff; text-decoration: none; }
-header .brand { color: #fff; font-weight: 700; font-size: 18px; margin-right: auto; }
+header .brand { font-weight: 700; font-size: 18px; margin-right: auto; }
 header nav { display: flex; flex-wrap: wrap; gap: 16px; }
 main { max-width: 1000px; margin: 0 auto; padding: 16px 24px 48px; }
 h1 { font-size: 24px; margin: 8px 0 16px; }
