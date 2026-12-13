@@ -81,7 +81,7 @@ function show_table(){
                 echo "<td>";
                 echo "<form method='post' action='cust_main.php'>";
                 echo "<input type='number' name='amount' value='1' min='1'>";
-                echo "<button type='submit' name='item' value='".$row[0]."'>Add to cart</button>";
+                echo "<button type='submit' name='add_item' value='".$row[0]."'>Add to cart</button>";
                 echo "</form>";
                 echo "</td>";
             }

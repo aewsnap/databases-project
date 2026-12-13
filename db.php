@@ -194,6 +194,26 @@ function get_prod_id($name){
 };
 ?>
 
+
+<?php
+function get_prod_id($name){
+    try {
+    $dbh = connectDB();
+    //get product name, description, price and no. in stock
+    
+    $statement = $dbh->prepare("SELECT customer_id FROM customer WHERE customer_name = :name");
+    $statement->bindParam(":name", $name);
+    $statement->execute();
+    $out = $statement->fetch();
+    $dbh = null;
+    return $out[0];
+} catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+}
+};
+?>
+
 <?php
 function get_prod_name($id){
         return "testing";
@@ -234,3 +254,26 @@ function find_cart($user){
 }
 };
 ?>
+
+<?php
+function add_to_cart($user, $product, $quantity){
+    try {
+        $dbh = connectDB();
+        $user = get_cust_id($user);
+        $statement = $dbh->prepare("INSERT INTO shopping_cart 
+        (customer_id, product_id, quantity) VALUES (:user, :product, :quantity)");
+        $statement->bindParam(":user", $user);
+        $statement->bindParam(":quantity", $quantity);
+        $statement->bindParam(":product", $product);
+        $statement->execute();
+        $dbh = null;
+        return true;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+?>
+
+
+

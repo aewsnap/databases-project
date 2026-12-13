@@ -14,9 +14,9 @@ if (isset($_SESSION["username"])) {
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
 
     <?php
-    if (isset($_POST["item"])){
-    
-        echo "<p class='msg ok'>Added ".$_POST["amount"]." X ".$_POST["item"]." to your cart.</p>";
+    if (isset($_POST["add_item"])){
+        add_to_cart($_SESSION["username"], $_POST["add_item"], $_POST["amount"])
+        echo "<p class='msg ok'>Added ".$_POST["amount"]." X ".$_POST["add_item"]." to your cart.</p>";
     
     }
     if (isset($_POST["order"])){
