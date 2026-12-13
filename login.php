@@ -88,6 +88,10 @@ if (isset($_POST["issue"])){
     <?php
     } else if (isset($_GET["form"]) && $_GET["form"] === "pass"){
         //needs sql functions
+    ?>
+    <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <h1>Change password</h1>
+    <?php
         ?>
         <form class="box" action="login.php?form=pass" method="post">
             <label for="current">Current password </label>
