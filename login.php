@@ -82,10 +82,8 @@ if (isset($_POST["issue"])){
             <p><input type="text" id="email" name="email"></p>
             <label for="address">Shipping address </label>
             <p><input type="text" id="address" name="address"></p>
-            <p>
-                <button type="submit" name="create" value="new_user">Register</button>
-                <input type="submit" name="stopreg" value="Cancel">
-            </p>
+            <button type="submit" name="create" value="new_user">Register</button>
+            <input type="submit" name="stopreg" value="Cancel">
         </form>
     <?php
     } else if (isset($_GET["form"]) && $_GET["form"] = "pass"){
