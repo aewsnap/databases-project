@@ -24,7 +24,7 @@ if (isset($_SESSION["username"])) {
         echo "<p class='msg ok'>Thank you! Your order number is ".".</p>";
     
     }
-    if (isset($_POST["outofstock"])){
+    if (isset($_GET["outofstock"])){
         //placeholder values for specific items
         echo "<p class='warn'>Not enough stock for "."itemname".": only 0"." left. please update or remove this item. Nothing was charged and no order was created.</p>";
     
@@ -65,11 +65,17 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     //properly shows more columns if signed in
     show_table();
 } else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
-    
+    if (isset($_POST["checkout"])){
+        header("LOCATION:cust_main.php?orders=show&added=true");
+        return;
+    }
     if (isset($_POST["update"])){
         if (false/*check the post var amount to see if it changed, needs a db function*/){
-            echo "<p class='msg ok'>The quantity was updated</p>";
+            echo "<p class='msg ok'>The quantity was updated.</p>";
         }
+    }
+     if (isset($_POST["remove"])){
+        echo "<p class='msg ok'>The item was removed from your cart.</p>";
     }
     echo "<h1> Your shopping cart </h1>";
     show_cart($_SESSION["username"]);
