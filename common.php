@@ -27,7 +27,6 @@ function top_header(){
     <p class="brand">
             Husky Store
         <nav>
-            <!--TODO: need to adjust where things link to / what they do -->
             <a href="cust_main.php"> Shop </a>
             <a href="cust_main.php?cart=show"> Cart </a>
             <a href="cust_main.php?orders=show"> My orders </a>
