@@ -1,3 +1,4 @@
+<main>
 <?php
     require "db.php";
     require "common.php";
@@ -63,3 +64,4 @@ if (isset($_POST["register"])){
 ?>
 
 
+</main>
