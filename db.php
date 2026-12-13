@@ -7,7 +7,8 @@ function connectDB()
     $dbh = new PDO($config['dsn'], $config['username'], $config['password']);
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     return $dbh;
-}
+};
+
 function authenticate_cust($user,$passwrd){
     try {
         
@@ -16,7 +17,8 @@ function authenticate_cust($user,$passwrd){
         $stmt = $dbh->prepare('SELECT count(*) FROM customer where username = :username and password_hash = :passwd');
         $stmt->bindParam(':passwd', $hashed);
         $stmt->bindParam(':username',$user);
-        $result = $stmt->execute();
+        $stmt->execute();
+        $result= $stmt->fetch();
 
         if($result > 0){
             $row=$stmt->fetch();
@@ -32,7 +34,7 @@ function authenticate_cust($user,$passwrd){
 
         die();
     }
-}
+};
 
 function authenticate_emp($user,$passwrd){
     try {
@@ -41,7 +43,8 @@ function authenticate_emp($user,$passwrd){
         $stmt = $dbh->prepare('SELECT count(*) FROM employee where username = :username and password_hash = :passwd');
         $stmt->bindParam(':passwd',$hashed);
         $stmt->bindParam(':username',$user);
-        $result = $stmt->execute();
+        $stmt->execute();
+        $result = $stmt->fetch();
 
         if($result > 0){
             $row=$stmt->fetch();
@@ -56,7 +59,7 @@ function authenticate_emp($user,$passwrd){
 
         die();
     }
-}
+};
 ?>
 
 <?php
@@ -70,8 +73,9 @@ try {
     $statement = $dbh->prepare("SELECT product_name as 'Product', item_description as 'Description', price as 'Price', stock as 'In stock' FROM products WHERE category = :category ORDER BY product_id asc");
     $statement->bindParam(":category", $category);
     $statement->execute();
+    $out = $statement->fetchAll();
     $dbh = null;
-    return $statement->fetchAll();
+    return $out;
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
