@@ -99,7 +99,9 @@ if (isset($_POST["issue"])){
             <label for="newpass">New password (at least 8 characters) </label>
             <p><input type="password" id="newpass" name="newpass"></p>
             <label for="conf">Confirm password </label>
-            <p><input type="cpass" id="conf" name="conf"></p>
+            <p><input type="password" id="conf" name="conf"></p>
+            <button type="submit" name="changepass" value="change">Change password</button>
+            <button class="secondary" type="submit" name="nochange" value="cancel">Cancel</button>
         </form>
         <?php
     } else {
