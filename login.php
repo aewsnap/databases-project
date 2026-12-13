@@ -59,7 +59,7 @@ if (isset($_POST["issue"])){
             <p><input type="text" id="username" name="username"></p>
             <label for="password">Password </label>
             <p><input type="password" id="password" name="password"></p>
-            <p><input type="submit" name="login" value="Log in"></p>
+            <p><button type="submit" name="login" value="login">Log in</button></p>
         </form>
 <?php
 //show the registration form
