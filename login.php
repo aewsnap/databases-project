@@ -8,6 +8,9 @@
         $_SESSION["signout"] = 1;
         header("LOCATION:cust_main.php");
         return;
+    } else if (isset($_POST["cancel"])){
+        header("LOCATION:cust_main.php");
+        return;
     }
     top_header();
 ?>
@@ -56,10 +59,6 @@ if (isset($_POST["register"])){
         </form>
         </div>
     <?php
-        if (isset($_POST["cancel"])){
-            header("LOCATION:cust_main.php");
-            return;
-        }
     }
 ?>
 
