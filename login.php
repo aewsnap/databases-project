@@ -119,14 +119,15 @@ if (isset($_POST["created"])){
                 header("LOCATION:cust_main.php");
                 return;
             } else {
-                header("LOCATION:login.php?form=pass");
+                
+                header("LOCATION:login.php?form=pass&failed=true");
                 return;
             }
         }
     ?>
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
     <?php
-    if (isset($update)){
+    if (isset($_GET["failed"])){
         echo "<p class='warn'>Wrong password.</p>";
     }
     ?>
