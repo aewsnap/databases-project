@@ -51,7 +51,7 @@ if (isset($_POST["issue"])){
             return;
         }
     }
-    if (!isset($_GET["logout"])){
+    if (!isset($_GET["form"]) && !isset($_GET["logout"])){
         ?> 
     <h1>Customer Login</h1>
     <form class="box" action="login.php" method="post">
