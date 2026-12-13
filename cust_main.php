@@ -65,6 +65,12 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     //properly shows more columns if signed in
     show_table();
 } else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
+    
+    if (isset($_POST["update"])){
+        if (false/*check the post var amount to see if it changed, needs a db function*/){
+            echo "<p class='msg ok'>The quantity was updated</p>";
+        }
+    }
     echo "<h1> Your shopping cart </h1>";
     show_cart($_SESSION["username"]);
     ?>

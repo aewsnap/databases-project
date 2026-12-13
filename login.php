@@ -125,6 +125,11 @@ if (isset($_POST["created"])){
         }
     ?>
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <?php
+    if (isset($update)){
+        echo "<p class='warn'>Wrong password.</p>";
+    }
+    ?>
     <h1>Change password</h1>
     <?php
         ?>
