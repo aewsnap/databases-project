@@ -101,24 +101,34 @@ function show_cart($user){
             <th>Subtotal</th>
             </tr>
         <?php
-        
+        /*commented out for testing
         foreach ($products as $row) {
 
         //add the next row
             echo "<tr>";
         //add each col in the row
-            echo "<td>" . $row[0] . "</td>";
-            echo "<td>" ."$". $row[1] . "</td>";
-            echo "<td>"
+            echo "<td>" . htmlspecialchars($row[0]) . "</td>";
+            echo "<td>$". htmlspecialchars($row[1]) . "</td>";
+            echo "<td>";
             echo "<form action='cust_main.php?cart=show' method='post'>";
-            echo "<input type='number' name='amount' value='".$row[2]."'>";
-            echo "<button type='submit' name='update' value='".$row[0]."'>";
+            echo "<input type='number' name='amount' value='".$row[2]."'>"; echo "<button type='submit' name='update' value='".$row[0]."'>Update</button>";
             echo "</form>";
             echo "</td>";
-            echo "<td>" . $row[3] . "</td>";
-            echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
+            echo "<td>" . htmlspecialchars($row[3]) . "</td>";
+            echo "<td>";
+            echo "<form action='cust_main.php?cart=show' method='post'>";
+            //call the function to remove it from the database here? or add a check elsewhere
+            echo "<button type='submit' name='remove' value='".$row[0]."'>Remove</button>";
+            echo "</form>";
+            echo "</td>";
             echo "</tr>";
-        }
+        }*/
+        echo "<tr>";
+        echo "<td>Total (prices are final at checkout)</td>";
+        echo "<td></td>";
+        echo "<td></td>";
+        echo "<td>$ totalamount</td>";
+        echo "</tr>";
         echo "</table>";
     }
 }   

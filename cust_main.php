@@ -19,6 +19,16 @@ if (isset($_SESSION["username"])) {
         echo "<p class='msg ok'>Added ".$_POST["amount"]." X ".$_POST["item"]." to your cart.</p>";
     
     }
+    if (isset($_POST["order"])){
+        //placeholder order number!!!!!!!!!!!!!!!
+        echo "<p class='msg ok'>Thank you! Your order number is ".1.".</p>";
+    
+    }
+    if (isset($_POST["outofstock"])){
+        //placeholder values for specific items
+        echo "<p class='warn'>Not enough stock for "."itemname".": only ".0." left. please update or remove this item. Nothing was charged and no order was created.</p>";
+    
+    }
 } else if (isset($_SESSION["signout"])){
     ?>
     <p class="msg ok">You have been logged out.</p>
@@ -55,7 +65,14 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     //properly shows more columns if signed in
     show_table();
 } else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
-    
+    echo "<h1> Your shopping cart </h1>";
+    show_cart($_SESSION["username"]);
+    ?>
+    <form method="post" action="cust_main.php"
+    <?php
+
+} else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
+    echo "<h1> My orders </h1>";
 }
 ?>
 </main>

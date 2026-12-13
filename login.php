@@ -16,9 +16,23 @@
 ?>
 
 <?php 
-if (isset($_POST["register"])){
+//checks for registration statuses messages
+if (isset($_POST["taken"])){
+    
+    echo "<p class='warn'>That username is already taken.</p>";
+    
+}
+if (isset($_POST["created"])){
+    //placeholder order number!!!!!!!!!!!!!!!
+    echo "<p class='msg ok'>Your account was created. Please log in.</p>";
 
 }
+if (isset($_POST["issue"])){
+    //placeholder values for specific items
+    echo "<p class='warn'>The two passwords do not match.</p>";
+
+}
+
 ?>
 <?php 
     if(isset($_POST["login"])){
@@ -41,13 +55,51 @@ if (isset($_POST["register"])){
         ?> 
     <h1>Customer Login</h1>
     <form class="box" action="login.php" method="post">
-        <p>Username: <input type="text"  name="username"></p>
-        <p>Input: <input type="password"  name="password"></p>
-        <p><input type="submit" name="login" value="Log in"></p>
-    </form>
+            <label for="username">Username </label>
+            <p><input type="text" id="username" name="username"></p>
+            <label for="password">Password </label>
+            <p><input type="password" id="password" name="password"></p>
+            <p><input type="submit" name="login" value="Log in"></p>
+        </form>
 <?php
+//show the registration form
+    } else if (isset($_GET["form"]) && $_GET["form"] = "reg"){
+        //needs sql functions
+        ?>
+        <h1>Create an account</h1>
+        <form class="box" action="login.php" method="post">
+            <label for="username">Username </label>
+            <p><input type="text" id="username" name="username"></p>
+            <label for="password">Password </label>
+            <p><input type="password" id="password" name="password"></p>
+            <label for="cpass">Confirm password </label>
+            <p><input type="cpass" id="password" name="cpassword"></p>
+            <label for="firstname">First name </label>
+            <p><input type="text" id="firstname" name="firstname"></p>
+            <label for="lastname">Last name </label>
+            <p><input type="text" id="lastname" name="lastname"></p>
+            <label for="email">Email </label>
+            <p><input type="text" id="email" name="email"></p>
+            <label for="address">Shipping address </label>
+            <p><input type="text" id="address" name="address"></p>
+            <p><input type="submit" name="create" value="Register">
+                <input type="submit" name="stopreg" value="Cancel">
+            </p>
+        </form>
+    <?php
+    } else if (isset($_GET["form"]) && $_GET["form"] = "pass"){
+        //needs sql functions
+        ?>
+        <form class="box" action="login.php?form=pass" method="post">
+            <label for="current">Current password </label>
+            <p><input type="password" id="current" name="current"></p>
+            <label for="newpass">New password (at least 8 characters) </label>
+            <p><input type="password" id="newpass" name="newpass"></p>
+            <label for="conf">Confirm password </label>
+            <p><input type="cpass" id="conf" name="conf"></p>
+        </form>
+        <?php
     } else {
-
         ?>
         <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
         <h1>Logout</h1>
