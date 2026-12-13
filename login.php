@@ -28,7 +28,6 @@ if (isset($_POST["created"])){
 <?php 
     if(isset($_POST["login"])){
         $auth = authenticate_cust($_POST["username"],$_POST["password"]);
-        echo "info: ".$auth.$_POST["username"]." ".$_POST["password"];
         if($auth == 0){
             echo '<p style="color:red">incorrect username and password</p>';
         }else{
@@ -88,7 +87,7 @@ if (isset($_POST["created"])){
             <label for="password">Password </label>
             <p><input type="password" id="password" name="password"></p>
             <label for="cpass">Confirm password </label>
-            <p><input type="cpass" id="password" name="cpassword"></p>
+            <p><input type="password" id="password" name="cpassword"></p>
             <label for="firstname">First name </label>
             <p><input type="text" id="firstname" name="firstname"></p>
             <label for="lastname">Last name </label>
