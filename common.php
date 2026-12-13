@@ -67,14 +67,18 @@ function show_table(){
         //add the next row
             echo "<tr>";
         //add each col in the row
-            echo "<td>" . $row[0] . "</td>";
-            echo "<td>" . $row[1] . "</td>";
-            echo "<td>" . $row[2] . "</td>";
-            echo "<td>" . $row[3] . "</td>";
+            echo "<td>" . htmlspecialchars($row[0]) . "</td>";
+            echo "<td>" . htmlspecialchars($row[1]) . "</td>";
+            echo "<td>" . htmlspecialchars($row[2]) . "</td>";
+            echo "<td>" . htmlspecialchars($row[3]) . "</td>";
             if (isset($_SESSION["username"])){
-                echo "<td>"."<input type='number' name='amount' value='1'>".
-                "</td>";
-                echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
+                //i could change this to use a page as an argument if employee needs something similar
+                echo "<td>";
+                echo "<form method='post' action='cust_main.php'>";
+                echo "<input type='number' name='amount' value='1' min='1'>"."</td>";
+                echo "<button type='submit' name='item' value='".$row[0]."'>Add to cart</button>";
+                echo "</form>";
+                echo "</td>";
             }
             echo "</tr>";
         }
@@ -105,10 +109,13 @@ function show_cart($user){
         //add each col in the row
             echo "<td>" . $row[0] . "</td>";
             echo "<td>" ."$". $row[1] . "</td>";
-            echo "<td>"."<input type='number' name='amount' value='".$row[2]."'>"."</td>";
-            echo "<td>"."<input type='button' name='update' value='Update'>"."</td>";
+            echo "<td>"
+            echo "<form action='cust_main.php?cart=show' method='post'>"
+            echo "<input type='number' name='amount' value='".$row[2]."'>";
+            echo "<button type='submit' name='update' value='".$row[0]."'>";
+            echo "</form>";
+            echo "</td>";
             echo "<td>" . $row[3] . "</td>";
-            
             echo "<td>"."<input type='button' name='addCart' value='Add to cart'>"."</td>";
             echo "</tr>";
         }

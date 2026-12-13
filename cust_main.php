@@ -12,7 +12,13 @@ if (isset($_SESSION["username"])) {
     ?>
     
     <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+
     <?php
+    if (isset($_POST["item"])){
+    
+        echo "<p class='msg ok'>Added ".$_POST["amount"]." X ".$_POST["item"]." to your cart.</p>";
+    
+    }
 } else if (isset($_SESSION["signout"])){
     ?>
     <p class="msg ok">You have been logged out.</p>
@@ -46,10 +52,10 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     </p>
     <?php
     }
-    //need to make it so that the table shows additional cols when signed in
+    //properly shows more columns if signed in
     show_table();
 } else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
-
+    
 }
 ?>
 </main>

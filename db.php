@@ -102,7 +102,45 @@ function cust_name($user){
 ?>
 
 
+<?php
+function get_prod_id($name){
+        return 1;
+        /*
+    try {
+    $dbh = connectDB();
+    //get product name, description, price and no. in stock
+    
+    $statement = $dbh->prepare("SELECT product_id FROM products WHERE product_name = :name");
+    $statement->bindParam(":name", $name);
+    $statement->execute();
+    return $statement->fetchAll();
+    //TODO: $dbh = null;
+} catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+}*/
+};
+?>
 
+<?php
+function get_prod_name($id){
+        return "testing";
+        /*
+    try {
+    $dbh = connectDB();
+    //get product name, description, price and no. in stock
+    
+    $statement = $dbh->prepare("SELECT product_name FROM products WHERE product_id = :id");
+    $statement->bindParam(":id", $id);
+    $statement->execute();
+    return $statement->fetchAll();
+    //TODO: $dbh = null;
+} catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+}*/
+};
+?>
 
 <?php 
 function find_cart($user){
