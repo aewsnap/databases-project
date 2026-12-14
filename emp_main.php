@@ -10,7 +10,18 @@ if(isset($_SESSION['username'])){
 
     <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
 
+<?php
+    if(isset($_POST["pChange"])){
+        priceUpdate($_GET["num"],$_POST["pChange"]);
+    }
+?>
 
+
+<?php
+    if(isset($_POST["sChange"])){
+        stockUpdate($_GET["num"],$_POST["sChange"]);
+    }
+?>
 
 
 
@@ -78,9 +89,10 @@ if(isset($_GET["prod"])){
         <td>
             <h3>Change Price</h3>
             <p>New Price ($)</p>
-            <form action="post">
-                <?php
-                echo "<p><input type='number' value ='".$row[3]."' ></p>"
+            <?php
+            echo "<form action='post' method='emp_main.php?prod=".$row[1]."&num=".$num.">";
+                
+                echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
                 <button type = "submit" value="pChange">Save Price</button>
             </form>
@@ -91,10 +103,9 @@ if(isset($_GET["prod"])){
             <h3>Restock</h3>
             <?php
             echo "<p>New stock quanity (now ".$row[4].")</p>";
-            ?>
-            <form action="post">
-                <?php
-                echo "<p><input type='number' value ='".$row[4]."' ></p>"
+            
+            echo "<form action='post' method='emp_main.php?prod=".$row[1]."&num=".$num."'>";
+                echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
                 <button type = "submit" value="sChange">Save Stock</button>
             </form>

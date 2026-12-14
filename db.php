@@ -407,5 +407,30 @@ function prodPriceHistory($num){
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
-}
+};
 ?>
+
+<? 
+function priceUpdate($num,$price){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE products p SET p.price = $price WHERE p.product_id = :id");
+        $statement->bindParam(":id", $num);
+        $statement->execute();
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+
+function stockUpdate($num,$stock){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE products p SET p.stock = $stock WHERE p.product_id = :id");
+        $statement->bindParam(":id", $num);
+        $statement->execute();
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
