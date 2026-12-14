@@ -172,6 +172,33 @@ function cust_name($user){
 };
 ?>
 
+<?php
+function make_order(){
+
+}
+?>
+
+
+<?php
+function amount_in_cart($user, $item){
+    $item = get_prod_id($item);
+    try{
+       $dbh = connectDB();
+        //get product no. in cart
+        $statement = $dbh->prepare("SELECT quantity FROM shopping_cart WHERE product_id = :product_id and customer_id = :customer_id");
+        $statement->bindParam(":customer_id", $user);
+        $statement->bindParam(":product_id", $item);
+        $statement->execute();
+        $out = $statement->fetch();
+        $dbh = null;
+        return $out[0];
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+     }
+};
+?>
+
 
 <?php
 function get_prod_id($name){
@@ -215,8 +242,6 @@ function get_cust_id($name){
 
 <?php
 function get_prod_name($id){
-        return "testing";
-        /*
     try {
     $dbh = connectDB();
     //get product name, description, price and no. in stock
@@ -230,7 +255,7 @@ function get_prod_name($id){
 } catch (PDOException $e) {
     print "Error!" . $e->getMessage() . "<br/>";
     die();
-}*/
+}
 };
 ?>
 
@@ -240,7 +265,7 @@ function find_cart($user){
     $dbh = connectDB();
     //get product name, description, price and no. in stock
     $user = get_cust_id($user);
-    $statement = $dbh->prepare("SELECT p.product_name as 'Product', p.price as 'Price', sc.quantity as 'Quantity', (p.price * sc.quantity) AS Subtotal FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id");
+    $statement = $dbh->prepare("SELECT p.product_name as 'Product', p.price as 'Price', sc.quantity as 'Quantity', (p.price * sc.quantity) AS 'Subtotal ' FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id");
     $statement->bindParam(":customer_id", $user);
     $statement->execute();
     $out = $statement->fetchAll();
@@ -254,6 +279,37 @@ function find_cart($user){
 };
 ?>
 
+
+<?php
+function remove_from_cart($user, $product){
+    try {
+        $dbh = connectDB();
+        $user = get_cust_id($user);
+        $product = get_prod_id($product);
+        $check = $dbh->prepare("SELECT quantity FROM shopping_cart WHERE customer_id = :customer_id and product_id = :product");
+        $check->bindParam(":customer_id", $user);
+        $check->bindParam(":product", $product);
+        $check->execute();
+        $check = $check->fetch();
+        if ($check !== null){
+            $statement = $dbh->prepare("DELETE FROM shopping_cart WHERE customer_id = :customer_id and product_id = :product");
+            $statement->bindParam(":customer_id", $user);
+            $statement->bindParam(":product", $product);
+            $statement->execute();
+            $dbh = null;
+            return true;
+        } else {
+            $dbh = null;
+            return false;
+        }
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+?>
+
+
 <?php
 
 function add_to_cart($user, $product, $quantity){
@@ -261,7 +317,7 @@ function add_to_cart($user, $product, $quantity){
         $dbh = connectDB();
         $user = get_cust_id($user);
         $product = get_prod_id($product);
-        $check = $dbh->prepare("SELECT count* FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id and p.product_id = :product");
+        $check = $dbh->prepare("SELECT quantity FROM shopping_cart WHERE customer_id = :customer_id and product_id = :product");
         $check->bindParam(":customer_id", $user);
         $check->bindParam(":product", $product);
         $check->execute();
@@ -286,11 +342,10 @@ function add_to_cart($user, $product, $quantity){
             return true;
         }
     }catch (PDOException $e) {
-    print "Error!" . $e->getMessage() . "<br/>";
-    die();
-}
-
-}
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
 ?>
 <?php
 function empProducts(){

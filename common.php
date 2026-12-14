@@ -109,7 +109,7 @@ function show_cart($user){
         //commented out for testing
         $total = 0.00;
         foreach ($products as $row) {
-
+        
         //add the next row
             echo "<tr>";
         //add each col in the row
