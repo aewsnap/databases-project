@@ -1,20 +1,30 @@
-<main>
+
 <?php
 require "db.php";
 require "common.php";
+
+
+if (isset($_GET["prod"]) && isset($_GET["num"])) {
+    if (isset($_POST["pChange"])) {
+        priceUpdate($_GET["num"], $_POST["pChange"]);
+        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        exit();
+    }
+
+    if (isset($_POST["sChange"])) {
+        stockUpdate($_GET["num"], $_POST["sChange"]);
+        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        exit();
+    }
+}
 top_header();
-
-
+?>
+<main>
+<?php
 if(isset($_SESSION['username'])){
 ?>
 
     <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
-
-
-
-
-
-
 
 <?php
 } elseif(isset($_POST["signout"])){
@@ -23,7 +33,7 @@ if(isset($_SESSION['username'])){
     <?php
 }
 
-if(!isset($_GET["products"])){
+if(!isset($_GET["prod"])){
     $products = empProducts();
 ?>
     <h1>Employee main page</h1>
@@ -67,10 +77,6 @@ if(!isset($_GET["products"])){
     </table>
 
 <?php
-}
-
-if(isset($_GET["prod"])){
-
 
     if (isset($_POST["pChange"]) && isset($_GET["num"])) {
         priceUpdate($_GET["num"], $_POST["pChange"]);
