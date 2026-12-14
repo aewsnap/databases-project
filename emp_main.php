@@ -6,9 +6,17 @@ top_header();
 
 
 if (first_time_employee($_SESSION["username"])){
+    
     if (isset($_GET["pass"])){
-        emp_password_set($_SESSION["username"], $_POST["newpass"], $_POST["conf"]);
-    }
+        if ($_POST["newpass"] != $_POST["conf"]){
+            echo "<p class='warn'>The two passwords do not match.</p>";
+        } else if (mb_strlen($_POST["newpass"]) <= 8){
+             echo "<p class='warn'>Password is not 8+ characters.</p>";
+        } else{
+            if (!emp_password_set($_SESSION["username"],$_POST["newpass"], $_POST["conf"])){
+                echo "<p class='warn'>New password same as old password.</p>";
+            }
+        }
     ?>
     <h1>Set your new password</h1>
     <p>This is your first login. Please replace the temporary password you recieved.</p>

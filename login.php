@@ -22,7 +22,6 @@
 <?php 
 
 if (isset($_POST["created"])){
-    //placeholder order number!!!!!!!!!!!!!!!
     echo "<p class='msg ok'>Your account was created. Please log in.</p>";
 
 }
@@ -59,7 +58,6 @@ if (isset($_POST["created"])){
 <?php
 //show the registration form
     } else if (isset($_GET["form"]) && $_GET["form"] === "reg"){
-        //needs sql functions
         if (isset($_POST["stopreg"])){
             //go back
             header("LOCATION:login.php");
@@ -68,9 +66,8 @@ if (isset($_POST["created"])){
         if (isset($_POST["create"])){
             //check for status messages
             if ($_POST["password"] != $_POST["cpassword"]){
-                //placeholder values for specific items
                 echo "<p class='warn'>The two passwords do not match.</p>";
-            } else if (mb_strlen($_POST["password"]) < 8){
+            } else if (mb_strlen($_POST["password"]) <= 8){
                 echo "<p class='warn'>Password is not 8+ characters.</p>";
             } else{
                 $result = add_cust($_POST["username"], $_POST["password"],$_POST["cpassword"],$_POST["firstname"],$_POST["lastname"],$_POST["email"],$_POST["address"]);
@@ -116,10 +113,11 @@ if (isset($_POST["created"])){
         if (isset($_POST["changepass"])){
             //update password then go back
             if ($_POST["conf"] != $_POST["newpass"]){
-                //placeholder values for specific items
-                echo "<p class='warn'>New password does not match.</p>";
-            } else if (mb_strlen($_POST["newpass"]) < 8){
-                echo "<p class='warn'>Password is not 8+ characters.</p>";
+                echo "<p class='warn'>New passwords do not match.</p>";
+            } else if ($_POST["newpass"] == $_POST["current"]){
+                echo "<p class='warn'>New password same as old one.</p>";
+            } else if (mb_strlen($_POST["newpass"]) <= 8){
+                echo "<p class='warn'>New password is not 8 characters.</p>";
             } else{
                 $update = change_password($_SESSION["username"], $_POST["current"], $_POST["newpass"], $_POST["conf"]);
             }

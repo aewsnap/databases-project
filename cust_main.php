@@ -63,7 +63,7 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
             header("LOCATION:cust_main.php?orders=show&added=".$order_num);
             return;
         }
-        echo "<p class='warn'>Not enough stock for ".get_prod_name($stock_error[0]).": only ".$stock_error[1]." left. please update or remove this item. Nothing was charged and no order was created.</p>";
+        echo "<p class='warn'>Not enough stock for ".htmlspecialchars(get_prod_name($stock_error[0])).": only ".htmlspecialchars($stock_error[1])." left. please update or remove this item. Nothing was charged and no order was created.</p>";
     
     }
     if (isset($_POST["shop"])){
@@ -93,8 +93,8 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
 
 } else if (isset($_GET["orders"]) && isset($_SESSION["username"])){
     if (isset($_GET["added"])){
-        //placeholder order number!!!!!!!!!!!!!!!
-        echo "<p class='msg ok'>Thank you! Your order number is ".$_GET["added"].".</p>";
+        
+        echo "<p class='msg ok'>Thank you! Your order number is ".htmlspecialchars($_GET["added"]).".</p>";
     
     }
     echo "<h1> My orders </h1>";

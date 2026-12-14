@@ -131,6 +131,14 @@ function emp_password_set($user, $new, $conf){
     try {
         $dbh = connectDB();
         $new_hashed = hash('sha256', $new);
+        $compare = $dbh->prepare("SELECT password_hash FROM employee WHERE username = :user");
+        $compare->bindParam(":user", $user);
+        $compare->execute();
+        $comp = $compare->fetch();
+        if ($new_hashed == $comp[0]){
+            $dbh = null;
+            return false;
+        }
         //get product name, description, price and no. in stock
         //this needs to change to not include id once joel changes database to be autoincrement
         $statement = $dbh->prepare("UPDATE employee SET password_hash = :new, change_pass = false WHERE username = :user");

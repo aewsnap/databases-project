@@ -83,7 +83,7 @@ function show_table(){
                 echo "<td>";
                 echo "<form method='post' action='cust_main.php'>";
                 echo "<input type='number' name='amount' value='1' min='1'>";
-                echo "<button type='submit' name='add_item' value='".$row[0]."'>Add to cart</button>";
+                echo "<button type='submit' name='add_item' value='".htmlspecialchars($row[0])."'>Add to cart</button>";
                 echo "</form>";
                 echo "</td>";
             }
@@ -119,10 +119,10 @@ function show_cart($user){
             echo "<td>$". htmlspecialchars($row[1]) . "</td>";
             echo "<td>";
             echo "<form action='cust_main.php?cart=show' method='post'>";
-            echo "<input type='number' name='amount' value='".$row[2]."'>"; echo "<button type='submit' name='update' value='".$row[0]."'>Update</button>";
+            echo "<input type='number' name='amount' value='".htmlspecialchars($row[2])."'>"; echo "<button type='submit' name='update' value='".htmlspecialchars($row[0])."'>Update</button>";
             echo "</form>";
             echo "</td>";
-            $total = $total + htmlspecialchars($row[3]);
+            $total = $total + $row[3];
             echo "<td>$" . htmlspecialchars($row[3])."<form action='cust_main.php?cart=show' method='post'>"."<button class='secondary' type='submit' name='remove' value='".$row[0]."'>Remove</button>";
             echo "</form>";
             echo "</td>";
@@ -132,7 +132,7 @@ function show_cart($user){
         echo "<td>Total (prices are final at checkout)</td>";
         echo "<td></td>";
         echo "<td></td>";
-        echo "<td>$".$total."</td>";
+        echo "<td>$".htmlspecialchars($total)."</td>";
         $_SESSION["total"] = $total;
         echo "</tr>";
         echo "</table>";
