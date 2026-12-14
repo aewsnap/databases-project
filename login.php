@@ -70,6 +70,8 @@ if (isset($_POST["created"])){
             if ($_POST["password"] != $_POST["cpassword"]){
                 //placeholder values for specific items
                 echo "<p class='warn'>The two passwords do not match.</p>";
+            } else if (mb_strlen($_POST["password"]) < 8){
+                echo "<p class='warn'>Password is not 8+ characters.</p>";
             } else{
                 $result = add_cust($_POST["username"], $_POST["password"],$_POST["cpassword"],$_POST["firstname"],$_POST["lastname"],$_POST["email"],$_POST["address"]);
                 if($result){
@@ -116,7 +118,9 @@ if (isset($_POST["created"])){
             if ($_POST["conf"] != $_POST["newpass"]){
                 //placeholder values for specific items
                 echo "<p class='warn'>New password does not match.</p>";
-            } else {
+            } else if (mb_strlen($_POST["newpass"]) < 8){
+                echo "<p class='warn'>Password is not 8+ characters.</p>";
+            } else{
                 $update = change_password($_SESSION["username"], $_POST["current"], $_POST["newpass"], $_POST["conf"]);
             }
             if ($update){
