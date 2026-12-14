@@ -98,8 +98,7 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     
     }
     echo "<h1> My orders </h1>";
-
-
+    show_orders($_SESSION["username"]);
 }
 ?>    
 </main>
