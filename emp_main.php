@@ -94,7 +94,7 @@ if(isset($_GET["prod"])){
                 
                 echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
-                <button type = "submit" value="pChange">Save Price</button>
+                <button type = "submit" name="pChange">Save Price</button>
             </form>
         </td>
     
@@ -107,7 +107,7 @@ if(isset($_GET["prod"])){
             echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
                 echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
-                <button type = "submit" value="sChange">Save Stock</button>
+                <button type = "submit" name="sChange">Save Stock</button>
             </form>
         </td> 
 
