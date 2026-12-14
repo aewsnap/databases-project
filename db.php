@@ -465,9 +465,9 @@ function prodStockHistory($num){
     try{
         $dbh = connectDB();
         $statement = $dbh->prepare("SELECT Time as 'When', action as 'Action', old_stock as 'Old Stock', new_stock as 'New Stock',
-        (old_stock-new_stock) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
+        (new_stock-old_stock) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
-        where product_id = :id and (old_stock-new_stock) != 0 
+        where product_id = :id and (new_stock-old_stock) != 0 
         ORDER BY Time" );
         $statement->bindParam(":id",$num);
         $statement->execute();
