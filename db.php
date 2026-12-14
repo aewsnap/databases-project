@@ -414,8 +414,9 @@ function prodPriceHistory($num){
 function priceUpdate($num,$price){
     try{
         $dbh = connectDB();
-        $statement = $dbh->prepare("UPDATE products p SET p.price = $price WHERE p.product_id = :id");
+        $statement = $dbh->prepare("UPDATE products p SET p.price = :price WHERE p.product_id = :id");
         $statement->bindParam(":id", $num);
+        $statement->bindParam(":price", $price);
         $statement->execute();
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
@@ -426,8 +427,9 @@ function priceUpdate($num,$price){
 function stockUpdate($num,$stock){
     try{
         $dbh = connectDB();
-        $statement = $dbh->prepare("UPDATE products p SET p.stock = $stock WHERE p.product_id = :id");
+        $statement = $dbh->prepare("UPDATE products p SET p.stock = :stock WHERE p.product_id = :id");
         $statement->bindParam(":id", $num);
+        $statement->bindParam(":stock", $stock);
         $statement->execute();
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
