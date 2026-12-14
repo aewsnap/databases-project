@@ -97,6 +97,7 @@ if(isset($_SESSION['username'])){
 
 if(isset($_GET['prod'])){
     $row = $products[$_GET["num"]];
+    echo "<h1>".$_GET['prod']." (product ".$_GET["num"].")</h1>";
 ?>
 
    
