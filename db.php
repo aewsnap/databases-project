@@ -182,6 +182,7 @@ function make_order(){
 <?php
 function amount_in_cart($user, $item){
     $item = get_prod_id($item);
+    $user = get_cust_id($user);
     try{
        $dbh = connectDB();
         //get product no. in cart
@@ -291,7 +292,7 @@ function remove_from_cart($user, $product){
         $check->bindParam(":product", $product);
         $check->execute();
         $check = $check->fetch();
-        if ($check !== null){
+        if ($check != false){
             $statement = $dbh->prepare("DELETE FROM shopping_cart WHERE customer_id = :customer_id and product_id = :product");
             $statement->bindParam(":customer_id", $user);
             $statement->bindParam(":product", $product);
@@ -322,7 +323,7 @@ function add_to_cart($user, $product, $quantity){
         $check->bindParam(":product", $product);
         $check->execute();
         $check = $check->fetch();
-        if ($check > 0){
+        if ($check != false){
             $statement = $dbh->prepare("UPDATE shopping_cart SET quantity = quantity + :quantity WHERE customer_id = :customer_id and product_id = :product");
             $statement->bindParam(":customer_id", $user);
             $statement->bindParam(":quantity", $quantity);
