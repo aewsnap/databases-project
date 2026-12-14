@@ -405,17 +405,17 @@ function remove_from_cart($user, $product){
 
 <?php
 
-function add_to_cart($user, $product, $quantity){
+function add_to_cart($username, $product, $quantity){
     try {
         $dbh = connectDB();
-        $user = get_cust_id($user);
+        $user = get_cust_id($username);
         $product = get_prod_id($product);
         $check = $dbh->prepare("SELECT quantity FROM shopping_cart WHERE customer_id = :customer_id and product_id = :product");
         $check->bindParam(":customer_id", $user);
         $check->bindParam(":product", $product);
         $check->execute();
         $check = $check->fetch();
-        cart_size($user);
+        cart_size($username);
         if ($check != false){
             $statement = $dbh->prepare("UPDATE shopping_cart SET quantity = quantity + :quantity WHERE customer_id = :customer_id and product_id = :product");
             $statement->bindParam(":customer_id", $user);
