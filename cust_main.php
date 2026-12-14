@@ -77,9 +77,10 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     }
     if (isset($_POST["update"])){
         $curr_cart = amount_in_cart($_SESSION["username"], $_POST["update"]);
-        if ($curr_cart != $_POST["amount"]){
+        $item_amount = ($_POST["amount"] - $curr_cart);
+        if ($item_amount != 0){
             echo "<p class='msg ok'>The quantity was updated.</p>";
-            add_to_cart($_SESSION["username"], $_POST["update"], ($_POST["amount"] - $curr_cart));
+            add_to_cart($_SESSION["username"], $_POST["update"], $item_amount);
         }
     }
      if (isset($_POST["remove"])){
