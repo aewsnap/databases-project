@@ -43,6 +43,7 @@ if(!isset($_GET["products"])){
         <th></th>
         <tr>
     <?php
+        $num = 0;
         foreach($products as $row){
         //add the next row
             echo "<tr>";
@@ -56,8 +57,9 @@ if(!isset($_GET["products"])){
             echo "<td>" . htmlspecialchars($row[6]) . "</td>";
             echo "<td>";
             echo "<form method='post'>";
-            echo "<a href ='emp_main.php?prod=".$row[1]."'>Select</a>";
+            echo "<a href ='emp_main.php?prod=".$row[1]."&num=".$num."'>Select</a>";
             echo "</form>";
+            $num++;
         }
     ?>
 
@@ -65,6 +67,11 @@ if(!isset($_GET["products"])){
     </table>
 
 <?php
+}
+
+if(isset($_GET["prod"])){
+    $row = $products[$_GET["num"]];
+    echo "<h1>".$_GET."(product ".$row[0].")</h1>";
 }
 ?>
 </main>
