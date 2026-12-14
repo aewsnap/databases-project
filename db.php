@@ -133,8 +133,7 @@ function emp_password_set($user, $new, $conf){
         $new_hashed = hash('sha256', $new);
         //get product name, description, price and no. in stock
         //this needs to change to not include id once joel changes database to be autoincrement
-        $statement = $dbh->prepare("UPDATE customer SET password_hash = :new
-        WHERE username = :user");
+        $statement = $dbh->prepare("UPDATE employee SET password_hash = :new, change_pass = false WHERE username = :user");
         $statement->bindParam(":user", $user);
         $statement->bindParam(":new", $new_hashed);
         $statement->execute();
