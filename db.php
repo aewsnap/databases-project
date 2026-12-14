@@ -482,6 +482,8 @@ function priceUpdate($num,$price){
         $statement->bindParam(":id", $num);
         $statement->bindParam(":price", $price);
         $statement->execute();
+        $dbh = null;
+        return;
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();

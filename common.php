@@ -25,7 +25,7 @@ function top_header(){
     <a class="brand" href="cust_main.php">Husky Store</a>
     <nav>
         <a href="cust_main.php"> Shop </a>
-        <?pnp
+        <?php
         echo "<a href='cust_main.php?cart=show'> Cart (".cart_size($_SESSION["username"]).") </a>";
         ?>
         <a href="cust_main.php?orders=show"> My orders </a>
