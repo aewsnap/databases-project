@@ -1,4 +1,4 @@
-
+<main>
 <?php
 require "db.php";
 require "common.php";
@@ -31,9 +31,10 @@ if (isset($_GET["prod"]) && isset($_GET["num"])) {
         exit();
     }
 }
+
 top_header();
 ?>
-<main>
+
 <?php
 if(isset($_SESSION['username'])){
 ?>

@@ -37,9 +37,9 @@ function top_header(){
 } else if ($_SESSION["role"] == 2) {
     ?>
 <header>
-    <a class="brand" href="emp_main.php">Husky Store</a>
+    <a class="brand" href="">Husky Store</a>
     <nav>
-        <a href="cust_main.php"> Products </a>
+        <a href="emp_main.php"> Products </a>
         <a href="login.php?logout=ask"> Logout </a>
     </nav>
 </header>
