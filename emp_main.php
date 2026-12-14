@@ -72,6 +72,36 @@ if(!isset($_GET["products"])){
 if(isset($_GET["prod"])){
     $row = $products[$_GET["num"]];
     echo "<h1>".$_GET["prod"]." (product ".$row[0].")</h1>";
+?>
+    <table>
+    
+        <td>
+            <h3>Change Price</h3>
+            <p>New Price ($)</p>
+            <form action="post">
+                <input type="number">
+                <button type = "submit" value="pChange">Save Price</button>
+            </form>
+        </td>
+    
+    
+        <td>
+            <h3>Restock</h3>
+            <?php
+            echo "<p>New stock quanity (now ".$row[4].")</p>";
+            ?>
+            <form action="post">
+                <input type="number">
+                <button type = "submit" value="sChange">Save Stock</button>
+            </form>
+        </td> 
+
+
+    </table>
+<?php
+
+
+
 
     $stockHis = prodStockHistory($_GET["num"]);
 ?>
