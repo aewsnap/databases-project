@@ -219,9 +219,10 @@ function check_stock($user){
          $curr->execute();
          $instock = $curr->fetch();
          if ($amount > $instock[0]){
-            
+            $final[0] = $out[0];
+            $final[1] = $instock[0];
             $dbh = null;
-            return $out;
+            return $final;
          }
        }
        $dbh = null;
