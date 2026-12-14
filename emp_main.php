@@ -7,13 +7,13 @@ require "common.php";
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
     if (isset($_POST["pChange"])) {
         priceUpdate($_GET["num"], $_POST["pChange"]);
-        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
         exit();
     }
 
     if (isset($_POST["sChange"])) {
         stockUpdate($_GET["num"], $_POST["sChange"]);
-        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
         exit();
     }
 }
