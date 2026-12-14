@@ -186,8 +186,8 @@ function check_stock($user){
          $curr = $dbh->prepare("SELECT stock FROM products WHERE product_id = :prod");
          $curr->bindParam(":prod", $prod);
          $curr->execute();
-         $curr = $curr->$statement->fetch();
-         if ($amount > $curr){
+         $instock = $curr->fetch();
+         if ($amount > $instock){
             $dbh = null;
             return $out;
          }
