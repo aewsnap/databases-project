@@ -26,6 +26,7 @@ if (isset($_SESSION["username"])) {
     }
     if (isset($_GET["outofstock"])){
         //placeholder values for specific items
+        //call get_stock($item)
         echo "<p class='warn'>Not enough stock for "."itemname".": only 0"." left. please update or remove this item. Nothing was charged and no order was created.</p>";
     
     }
@@ -75,12 +76,15 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
         return;
     }
     if (isset($_POST["update"])){
-        if (false/*check the post var amount to see if it changed, needs a db function*/){
+        $curr_cart = amount_in_cart($_SESSION["username"], $_POST["update"]);
+        if ($curr_cart != $_POST["amount"]){
             echo "<p class='msg ok'>The quantity was updated.</p>";
+            add_to_cart($_SESSION["username"], $_POST["update"], ($_POST["amount"] - $curr_cart));
         }
     }
      if (isset($_POST["remove"])){
         echo "<p class='msg ok'>The item was removed from your cart.</p>";
+        remove_from_cart($_SESSION["username"], $_POST["remove"]);
     }
     echo "<h1> Your shopping cart </h1>";
     show_cart($_SESSION["username"]);
@@ -94,6 +98,6 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
 } else if (isset($_GET["orders"]) && isset($_SESSION["username"])){
     echo "<h1> My orders </h1>";
 }
-?>
+?>    
 </main>
 </html>
