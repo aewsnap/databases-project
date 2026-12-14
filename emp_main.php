@@ -153,9 +153,9 @@ if(isset($_GET['prod'])){
         echo "<td>" . htmlspecialchars($his[2]) . "</td>";
         echo "<td>" . htmlspecialchars($his[3]) . "</td>";
         if($his[5]>0){
-            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
-        }else{
             echo "<td>" . htmlspecialchars($his[4]) . "</td>";
+        }else{
+            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
         }
         echo "<td>" . htmlspecialchars($his[5]) . "</td>";
         echo "<td>" . htmlspecialchars($his[6]) . "</td>";
