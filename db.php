@@ -255,6 +255,7 @@ function find_cart($user){
 ?>
 
 <?php
+
 function add_to_cart($user, $product, $quantity){
     try {
         $dbh = connectDB();
@@ -268,12 +269,26 @@ function add_to_cart($user, $product, $quantity){
         $statement->execute();
         $dbh = null;
         return true;
+    }
+}
+?>
+<?php
+function empProducts(){
+    try {
+        $dbh = connectDB();
+        //get product name, description, price and no. in stock
+        $statement = $dbh->prepare("SELECT product_id as 'ID', product_name as 'Product', category as 'Category', price as 'Price', stock as 'In stock', advised_thresh as 'Threshold', discontinued as 'Status' FROM products ORDER BY product_id asc");
+        $statement->execute();
+        $out = $statement->fetchAll();
+        $dbh = null;
+        return $out;
+
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
 };
-?>
 
+?>
 
 
