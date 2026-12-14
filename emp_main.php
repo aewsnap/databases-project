@@ -95,7 +95,7 @@ if(isset($_SESSION['username'])){
 
 
 if(isset($_GET['prod'])){
-    $row = $products[$num];
+    $row = $products[$_GET["num"]];
 ?>
 
    
