@@ -92,7 +92,13 @@ if(isset($_SESSION['username'])){
             echo "<td>" . htmlspecialchars($row[3]) . "</td>";
             echo "<td>" . htmlspecialchars($row[4]) . "</td>";
             echo "<td>" . htmlspecialchars($row[5]) . "</td>";
-            echo "<td>" . htmlspecialchars($row[6]) . "</td>";
+            if ($row[6]){
+                echo "<td>" . "discontinued" . "</td>";
+            } else {
+                echo "<td>" . "active" . "</td>";
+            }
+           
+            
             echo "<td>";
             echo "<form method='post'>";
             echo "<a href ='emp_main.php?prod=".$row[1]."&num=". $row[0] ."'>Select</a>";
