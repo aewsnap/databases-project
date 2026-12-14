@@ -345,6 +345,33 @@ function find_cart($user){
 };
 ?>
 
+<?php 
+function find_order_items($order_id) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare(
+            "SELECT oi.product_id AS 'Product ID',
+                    p.product_name AS 'Product',
+                    oi.order_price AS 'Price at order',
+                    oi.quantities AS 'Quantity',
+                    (oi.order_price * oi.quantities) AS 'Subtotal'
+             FROM order_items AS oi
+             INNER JOIN products AS p ON oi.product_id = p.product_id
+             WHERE oi.order_id = :order_id
+             ORDER BY oi.product_id ASC"
+        );
+        $statement->bindParam(":order_id", $order_id);
+        $statement->execute();
+        $out = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $out;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+?>
+
 
 <?php
 function remove_from_cart($user, $product){
@@ -388,6 +415,7 @@ function add_to_cart($user, $product, $quantity){
         $check->bindParam(":product", $product);
         $check->execute();
         $check = $check->fetch();
+        cart_size($user);
         if ($check != false){
             $statement = $dbh->prepare("UPDATE shopping_cart SET quantity = quantity + :quantity WHERE customer_id = :customer_id and product_id = :product");
             $statement->bindParam(":customer_id", $user);

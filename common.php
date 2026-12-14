@@ -91,7 +91,7 @@ function show_table(){
         }
         echo "</table>";
     }
-}   
+};   
 ?>
 
 <?php
@@ -138,4 +138,77 @@ function show_cart($user){
         echo "</table>";
     }
 };
+
+
+function find_orders($user) {
+    try {
+        $dbh = connectDB();
+        $custId = get_cust_id($user);
+        $statement = $dbh->prepare(
+            "SELECT order_id, customer_id, order_price, status, Date
+                FROM orders
+                WHERE customer_id = :customer_id
+                ORDER BY order_id DESC"
+        );
+        $statement->execute([':customer_id' => $custId]);
+        $out = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $out;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function show_orders($user) {
+    $orders = find_orders($user);
+
+    if (empty($orders)) {
+        echo "<p>No orders found.</p>";
+        return;
+    }
+
+    foreach ($orders as $order) {
+        $orderId = (int) $order['order_id'];
+        $date = htmlspecialchars($order['Date']);
+        $status = htmlspecialchars(strtolower($order['status']));
+        $total = htmlspecialchars(number_format((float) $order['order_price'], 2));
+        $items = find_order_items($orderId);
+        ?>
+        <details open>
+            <summary>
+                Order #<?php echo $orderId; ?>
+                &middot; <?php echo $date; ?>
+                &middot; <?php echo $status; ?>
+                &middot; total $<?php echo $total; ?>
+            </summary>
+
+            <table>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product</th>
+                    <th>Price at order</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+                <?php
+                foreach ($items as $row) {
+                    $price = (float) $row['Price at order'];
+                    $qty = (int) $row['Quantity'];
+                    $subtotal = (float) $row['Subtotal'];
+
+                    echo "<tr>";
+                    echo "<td>" . htmlspecialchars($row['Product ID']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Product']) . "</td>";
+                    echo "<td>$" . htmlspecialchars(number_format($price, 2)) . "</td>";
+                    echo "<td>" . htmlspecialchars($qty) . "</td>";
+                    echo "<td>$" . htmlspecialchars(number_format($subtotal, 2)) . "</td>";
+                    echo "</tr>";
+                }
+                ?>
+            </table>
+        </details>
+        <?php
+    }
+}
 ?>
