@@ -269,7 +269,11 @@ function add_to_cart($user, $product, $quantity){
         $statement->execute();
         $dbh = null;
         return true;
-    }
+    }catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+}
+
 }
 ?>
 <?php
