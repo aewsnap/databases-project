@@ -71,7 +71,39 @@ if(!isset($_GET["products"])){
 
 if(isset($_GET["prod"])){
     $row = $products[$_GET["num"]];
-    echo "<h1>".$_GET["prod"]."(product ".$row[0].")</h1>";
+    echo "<h1>".$_GET["prod"]." (product ".$row[0].")</h1>";
+
+    $stockHis = prodStockHistory($_GET["num"]);
+?>
+    <table>
+        <th>When</th>
+        <th>Action</th>
+        <th>Old_Stock</th>
+        <th>New_Stock</th>
+        <th>Change</th>
+        <th>By</th>
+        <th>Order</th>
+    <tr>
+<?php
+    foreach($stockHis as $his){
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($his[0]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[1]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[2]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[3]) . "</td>";
+        if(his[5]>0){
+            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
+        }else{
+            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+        }
+        echo "<td>" . htmlspecialchars($his[5]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[6]) . "</td>";
+    }
+
+?>
+    </tr>
+    </table>
+<?php  
 }
 ?>
 </main>
