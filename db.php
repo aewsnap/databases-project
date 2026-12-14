@@ -620,7 +620,7 @@ function stockUpdate($name, $num, $stock){
         $dbh = connectDB();
         $before = $dbh->prepare("SELECT stock FROM products WHERE product_id = :id");
         $before->bindParam(":id", $num);
-        $before->excute();
+        $before->execute();
         $before = $before->fetch();
 
         $statement = $dbh->prepare("UPDATE products SET stock = :stock WHERE product_id = :id");
