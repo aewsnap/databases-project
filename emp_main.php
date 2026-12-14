@@ -7,7 +7,7 @@ top_header();
 
 if (first_time_employee($_SESSION["username"])){
     if (isset($_GET["pass"])){
-        emp_password_set($_SESSION["username"], $_GET["newpass"], $_GET["conf"]);
+        emp_password_set($_SESSION["username"], $_POST["newpass"], $_POST["conf"]);
     }
     ?>
     <h1>Set your new password</h1>
