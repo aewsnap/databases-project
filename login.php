@@ -140,8 +140,6 @@ if (isset($_POST["created"])){
     }
     ?>
     <h1>Change password</h1>
-    <?php
-        ?>
         <form class="box" action="login.php?form=pass" method="post">
             <label for="current">Current password </label>
             <p><input type="password" id="current" name="current"></p>
