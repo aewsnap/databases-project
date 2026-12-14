@@ -48,7 +48,7 @@ if(isset($_SESSION['username'])){
     <?php
 }
 
-if(!isset($_GET["prod"])){
+
     $products = empProducts();
 ?>
     <h1>Employee main page</h1>
@@ -93,24 +93,9 @@ if(!isset($_GET["prod"])){
 
 <?php
 
-    if (isset($_POST["pChange"]) && isset($_GET["num"])) {
-        priceUpdate($_GET["num"], $_POST["pChange"]);
-        // Redirect to clear post data and refresh clean
-        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
-        exit();
-    }
 
-
-
-    if (isset($_POST["sChange"]) && isset($_GET["num"])) {
-        stockUpdate($_GET["num"], $_POST["sChange"]);
-        // Redirect to clear post data and refresh clean
-        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
-        exit();
-    }
-
-    $row = $products[$_GET["num"]];
-    echo "<h1>".$_GET["prod"]." (product ".$row[0].")</h1>";
+if(isset($_GET['prod'])){
+    
 ?>
     <table>
     
