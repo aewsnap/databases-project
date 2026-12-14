@@ -2,7 +2,21 @@
 <?php
 require "db.php";
 require "common.php";
-
+/*
+if (){
+    ?>
+    <h1>Set your new password</h1>
+    <p>This is your first login. Please replace the temporary password you recieved.</p>
+        <form class="box" action="emp_main.php?pass=reset" method="post">
+            <label for="newpass">New password (at least 8 characters) </label>
+            <p><input type="password" id="newpass" name="newpass"></p>
+            <label for="conf">Confirm password </label>
+            <p><input type="password" id="conf" name="conf"></p>
+            <button type="submit" name="changepass" value="change">Set password</button>
+        </form>
+        <?php
+}
+*/
 
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
     if (isset($_POST["pChange"])) {
