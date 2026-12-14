@@ -507,7 +507,7 @@ function prodPriceHistory($num){
 function priceUpdate($num,$price){
     try{
         $dbh = connectDB();
-        $statement = $dbh->prepare("UPDATE products p SET p.price = :price WHERE p.product_id = :id");
+        $statement = $dbh->prepare("UPDATE products SET price = :price WHERE product_id = :id");
         $statement->bindParam(":id", $num);
         $statement->bindParam(":price", $price);
         $statement->execute();
