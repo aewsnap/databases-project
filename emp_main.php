@@ -90,7 +90,7 @@ if(isset($_GET["prod"])){
             <h3>Change Price</h3>
             <p>New Price ($)</p>
             <?php
-            echo "<form action='post' method='emp_main.php?prod=".$row[1]."&num=".$num.">";
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num.">";
                 
                 echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
@@ -104,7 +104,7 @@ if(isset($_GET["prod"])){
             <?php
             echo "<p>New stock quanity (now ".$row[4].")</p>";
             
-            echo "<form action='post' method='emp_main.php?prod=".$row[1]."&num=".$num."'>";
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
                 echo "<p><input type='number' value ='".$row[3]."' ></p>";
                 ?>
                 <button type = "submit" value="sChange">Save Stock</button>
