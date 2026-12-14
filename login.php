@@ -67,7 +67,7 @@ if (isset($_POST["created"])){
             //check for status messages
             if ($_POST["password"] != $_POST["cpassword"]){
                 echo "<p class='warn'>The two passwords do not match.</p>";
-            } else if (mb_strlen($_POST["password"]) <= 8){
+            } else if (mb_strlen($_POST["password"]) >= 8){
                 echo "<p class='warn'>Password is not 8+ characters.</p>";
             } else{
                 $result = add_cust($_POST["username"], $_POST["password"],$_POST["cpassword"],$_POST["firstname"],$_POST["lastname"],$_POST["email"],$_POST["address"]);
@@ -116,7 +116,7 @@ if (isset($_POST["created"])){
                 echo "<p class='warn'>New passwords do not match.</p>";
             } else if ($_POST["newpass"] == $_POST["current"]){
                 echo "<p class='warn'>New password same as old one.</p>";
-            } else if (mb_strlen($_POST["newpass"]) <= 8){
+            } else if (mb_strlen($_POST["newpass"]) >= 8){
                 echo "<p class='warn'>New password is not 8 characters.</p>";
             } else{
                 $update = change_password($_SESSION["username"], $_POST["current"], $_POST["newpass"], $_POST["conf"]);
