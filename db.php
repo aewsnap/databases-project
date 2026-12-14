@@ -207,9 +207,10 @@ function make_order($user, $total){
     try {
         $dbh = connectDB();
         $user = get_cust_id($user);
-        $statement = $dbh->prepare("checkout(:user, @order_id, @out_stock)");
+        $statement = $dbh->prepare("CALL checkout(:user, @order_id, @out_stock)");
+        $statement->bindParam(":user", $user);
         $statement->execute();
-        $outStmt = $dbh->query("SELECT @out_id AS id, @out_stock AS no_stock");
+        $outStmt = $dbh->query("SELECT @order_id AS id, @out_stock AS no_stock");
         $outputs = $outStmt->fetch(PDO::FETCH_ASSOC);
         $id = $outputs['id'] ?? null;
         $no_stock = $outputs['no_stock'] ?? null;
