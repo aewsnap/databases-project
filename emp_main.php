@@ -24,6 +24,7 @@ if (first_time_employee($_SESSION["username"])){
 
 
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
+    echo $_POST["pChange"];
     if (isset($_POST["pChange"])) {
         priceUpdate($_GET["num"], $_POST["pChange"]);
         header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
@@ -71,7 +72,7 @@ if(isset($_SESSION['username'])){
         <th></th>
         <tr>
     <?php
-        $num = 0;
+        
         foreach($products as $row){
         //add the next row
             echo "<tr>";
@@ -85,10 +86,11 @@ if(isset($_SESSION['username'])){
             echo "<td>" . htmlspecialchars($row[6]) . "</td>";
             echo "<td>";
             echo "<form method='post'>";
-            echo "<a href ='emp_main.php?prod=".$row[1]."&num=".$num."'>Select</a>";
+            echo "<a href ='emp_main.php?prod=".$row[1]."&num=". $row[0]-1 ."'>Select</a>";
             echo "</form>";
-            $num++;
+            
         }
+        
     ?>
 
         </tr>
@@ -99,6 +101,7 @@ if(isset($_SESSION['username'])){
 
 if(isset($_GET['prod'])){
     $row = $products[$_GET["num"]];
+    echo "<h1>".$_GET['prod']." (product ".$_GET["num"].")</h1>";
 ?>
 
    
@@ -108,7 +111,7 @@ if(isset($_GET['prod'])){
             <h3>Change Price</h3>
             <p>New Price ($)</p>
             <?php
-            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$_GET["num"]."'>";
                 
                 echo "<p><input type='number' name='pChange' value ='".$row[3]."' ></p>";
                 ?>
@@ -122,8 +125,8 @@ if(isset($_GET['prod'])){
             <?php
             echo "<p>New stock quanity (now ".$row[4].")</p>";
             
-            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
-                echo "<p><input type='number' name='sChange' value ='".$row[3]."' ></p>";
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$_GET["num"]."'>";
+                echo "<p><input type='number' name='sChange' value ='".$row[4]."' ></p>";
                 ?>
                 <button type = "submit" >Save Stock</button>
             </form>
@@ -158,7 +161,7 @@ if(isset($_GET['prod'])){
         if($his[5]>0){
             echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
         }else{
-            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+            echo "<td>" . htmlspecialchars($his[4]) . "</td>";
         }
         echo "<td>" . htmlspecialchars($his[5]) . "</td>";
         echo "<td>" . htmlspecialchars($his[6]) . "</td>";
@@ -169,7 +172,7 @@ if(isset($_GET['prod'])){
     </table>
 <?php  
 
-    $priceHis = prodPriceHistory($num);
+    $priceHis = prodPriceHistory($_GET["num"]);
 ?>
     <h2>Price History</h2>
     <table>
