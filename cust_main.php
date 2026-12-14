@@ -66,8 +66,6 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
         echo "<p class='warn'>Not enough stock for ".get_prod_name($stock_error[0]).": only ".$stock_error[1]." left. please update or remove this item. Nothing was charged and no order was created.</p>";
     
     }
-        
-    }
     if (isset($_POST["shop"])){
         header("LOCATION:cust_main.php?");
         return;
