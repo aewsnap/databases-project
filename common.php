@@ -10,7 +10,7 @@ function top_header(){
     if (!isset($_SESSION['username'])){
  ?>
     <header>
-        <a class="brand" href="cust_main.php">Husky Store</a>
+        <a class="brand" href="">Husky Store</a>
         <nav>
             <a href="cust_main.php"> Shop </a>
             <a href="login.php"> Login </a>
@@ -25,7 +25,9 @@ function top_header(){
     <a class="brand" href="cust_main.php">Husky Store</a>
     <nav>
         <a href="cust_main.php"> Shop </a>
-        <a href="cust_main.php?cart=show"> Cart </a>
+        <?pnp
+        echo "<a href='cust_main.php?cart=show'> Cart (".cart_size($_SESSION["username"]).") </a>";
+        ?>
         <a href="cust_main.php?orders=show"> My orders </a>
         <a href="login.php?form=pass"> Change password </a>
         <a href="login.php?logout=ask"> Logout </a>
@@ -109,7 +111,7 @@ function show_cart($user){
         //commented out for testing
         $total = 0.00;
         foreach ($products as $row) {
-        
+
         //add the next row
             echo "<tr>";
         //add each col in the row
@@ -120,11 +122,8 @@ function show_cart($user){
             echo "<input type='number' name='amount' value='".$row[2]."'>"; echo "<button type='submit' name='update' value='".$row[0]."'>Update</button>";
             echo "</form>";
             echo "</td>";
-            echo "<td>$" . htmlspecialchars($row[3]);
             $total = $total + htmlspecialchars($row[3]);
-            echo "<form action='cust_main.php?cart=show' method='post'>";
-            //call the function to remove it from the database here? or add a check elsewhere
-            echo "<button class='secondary' type='submit' name='remove' value='".$row[0]."'>Remove</button>";
+            echo "<td>$" . htmlspecialchars($row[3])."<form action='cust_main.php?cart=show' method='post'>"."<button class='secondary' type='submit' name='remove' value='".$row[0]."'>Remove</button>";
             echo "</form>";
             echo "</td>";
             echo "</tr>";
@@ -134,6 +133,7 @@ function show_cart($user){
         echo "<td></td>";
         echo "<td></td>";
         echo "<td>$".$total."</td>";
+        $_SESSION["total"] = $total;
         echo "</tr>";
         echo "</table>";
     }

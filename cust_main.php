@@ -19,17 +19,6 @@ if (isset($_SESSION["username"])) {
         echo "<p class='msg ok'>Added ".$_POST["amount"]." X ".$_POST["add_item"]." to your cart.</p>";
     
     }
-    if (isset($_POST["order"])){
-        //placeholder order number!!!!!!!!!!!!!!!
-        echo "<p class='msg ok'>Thank you! Your order number is ".".</p>";
-    
-    }
-    if (isset($_GET["outofstock"])){
-        //placeholder values for specific items
-        //call get_stock($item)
-        echo "<p class='warn'>Not enough stock for "."itemname".": only 0"." left. please update or remove this item. Nothing was charged and no order was created.</p>";
-    
-    }
 } else if (isset($_SESSION["signout"])){
     ?>
     <p class="msg ok">You have been logged out.</p>
@@ -45,7 +34,7 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     <form method="post" action="cust_main.php">
         <!-- //make the list of options to select in the drop down -->
         <p>Category
-            <select name="category">
+            <select name="category" >
                 <option value="grocery">Grocery</option>
                 <option value="technology">Technology</option>
                 <option value="stationary">Stationary</option>
@@ -68,8 +57,16 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     show_table();
 } else if (isset($_GET["cart"]) && isset($_SESSION["username"])){
     if (isset($_POST["checkout"])){
-        header("LOCATION:cust_main.php?orders=show&added=true");
-        return;
+        $stock_error = check_stock($_SESSION["username"]);
+        if ($stock_error == -1){
+            $order_num = make_order($_SESSION["username"], $_SESSION["total"]);
+            header("LOCATION:cust_main.php?orders=show&added=".$order_num);
+            return;
+        }
+        echo "<p class='warn'>Not enough stock for ".get_prod_name($stock_error[0]).": only ".$stock_error[1]." left. please update or remove this item. Nothing was charged and no order was created.</p>";
+    
+    }
+        
     }
     if (isset($_POST["shop"])){
         header("LOCATION:cust_main.php?");
@@ -97,7 +94,14 @@ if (!isset($_GET["cart"]) && !isset($_GET["orders"])){
     <?php
 
 } else if (isset($_GET["orders"]) && isset($_SESSION["username"])){
+    if (isset($_GET["added"])){
+        //placeholder order number!!!!!!!!!!!!!!!
+        echo "<p class='msg ok'>Thank you! Your order number is ".$_GET["added"].".</p>";
+    
+    }
     echo "<h1> My orders </h1>";
+
+
 }
 ?>    
 </main>

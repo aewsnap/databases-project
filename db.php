@@ -155,8 +155,7 @@ function change_password($user, $curr, $new, $conf){
 ?>
 
 <?php
-function cust_name($user){
-        
+function cust_name($user){   
     try{
        $dbh = connectDB();
        $statement = $dbh->prepare("SELECT first_name, last_name FROM customer WHERE username = :username");
@@ -172,12 +171,77 @@ function cust_name($user){
 };
 ?>
 
-<?php
-function make_order(){
 
+<?php
+function check_stock($user){
+    $user = get_cust_id($user);
+    try{
+       $dbh = connectDB();
+       $statement = $dbh->prepare("SELECT product_id, quantity FROM shopping_cart WHERE customer_id = :username");
+       $statement->bindParam(":username", $user);
+       $statement->execute();
+       while (($out = $statement->fetch()) != false){
+         $prod = $out[0];
+         $amount = $out[1];
+         $curr = $dbh->prepare("SELECT stock FROM products WHERE product_id = :prod");
+         $curr->bindParam(":prod", $prod);
+         $curr->execute();
+         $curr = $curr->$statement->fetch();
+         if ($amount > $curr){
+            $dbh = null;
+            return $out;
+         }
+       }
+       $dbh = null;
+       return -1; 
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+     }
 }
 ?>
 
+
+<?php
+function make_order($user, $total){
+    try {
+        $dbh = connectDB();
+        $user = get_cust_id($user);
+        $statement = $dbh->prepare("checkout(:user, @order_id, @out_stock)");
+        $statement->execute();
+        $outStmt = $dbh->query("SELECT @out_id AS id, @out_stock AS no_stock");
+        $outputs = $outStmt->fetch(PDO::FETCH_ASSOC);
+        $id = $outputs['id'] ?? null;
+        $no_stock = $outputs['no_stock'] ?? null;
+        $dbh = null;
+        return $id;
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+?>
+
+<?php
+function cart_size($user){
+    $user = get_cust_id($user);
+    try{
+       $dbh = connectDB();
+       $statement = $dbh->prepare("SELECT count(*) FROM shopping_cart WHERE customer_id = :username");
+       $statement->bindParam(":username", $user);
+       $statement->execute();
+       $out =$statement->fetch();
+       $dbh = null;
+       if ($out != false){
+            return $out[0];
+       }
+       return 0; 
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+     }
+}
+?>
 
 <?php
 function amount_in_cart($user, $item){

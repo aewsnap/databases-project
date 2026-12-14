@@ -8,7 +8,7 @@ top_header();
 if(isset($_SESSION['username'])){
 ?>
 
-    <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
 
 
 
