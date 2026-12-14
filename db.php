@@ -309,6 +309,24 @@ function get_prod_id($name){
 };
 ?>
 
+<?php
+function get_emp_id($name){
+    try {
+    $dbh = connectDB();
+    //get product name, description, price and no. in stock
+    
+    $statement = $dbh->prepare("SELECT employee_id FROM employee WHERE username = :name");
+    $statement->bindParam(":name", $name);
+    $statement->execute();
+    $out = $statement->fetch();
+    $dbh = null;
+    return $out[0];
+} catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+}
+};
+?>
 
 <?php
 function get_cust_id($name){
@@ -588,13 +606,26 @@ function priceUpdate($emp,$num,$price){
 ?>
 
 <?php
-function stockUpdate($num,$stock){
+function stockUpdate($name, $num, $stock){
+    $name = get_emp_id($name);
     try{
         $dbh = connectDB();
+        $before = $dbh->prepare("SELECT stock FROM products WHERE product_id = :id");
+        $before->bindParam(":id", $num);
+        $before->excute();
+        $before = $before->fetch();
+
         $statement = $dbh->prepare("UPDATE products SET stock = :stock WHERE product_id = :id");
         $statement->bindParam(":id", $num);
         $statement->bindParam(":stock", $stock);
         $statement->execute();
+
+        $update = $dbh->prepare("CALL log_product_update(:num, :name, null, null, :old, null, :new, null, 'UPDATE')");
+        $update->bindParam(":num", $num);
+        $update->bindParam(":name", $name);
+        $update->bindParam(":old", $before[0]);
+        $update->bindParam(":new", $stock);
+        $update->execute();
         $dbh = null;
         return;
     } catch (PDOException $e) {
