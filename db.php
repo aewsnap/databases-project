@@ -439,7 +439,7 @@ function prodStockHistory($num){
         (old_stock-new_stock) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
         where product_id = :id and (old_stock-new_stock) != 0 
-        SORT BY Time" );
+        ORDER BY Time" );
         $statement->bindParam(":id",$num);
         $statement->execute();
         $out = $statement->fetchAll();
@@ -461,7 +461,7 @@ function prodPriceHistory($num){
         (old_price-new_price) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
         where product_id = :id and (old_price-new_price) != 0 
-        SORT BY Time" );
+        ORDER BY Time" );
         $statement->bindParam(":id",$num);
         $statement->execute();
         $out = $statement->fetchAll();
@@ -471,5 +471,32 @@ function prodPriceHistory($num){
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
-}
+};
 ?>
+
+<? 
+function priceUpdate($num,$price){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE products p SET p.price = :price WHERE p.product_id = :id");
+        $statement->bindParam(":id", $num);
+        $statement->bindParam(":price", $price);
+        $statement->execute();
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+
+function stockUpdate($num,$stock){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE products p SET p.stock = :stock WHERE p.product_id = :id");
+        $statement->bindParam(":id", $num);
+        $statement->bindParam(":stock", $stock);
+        $statement->execute();
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};

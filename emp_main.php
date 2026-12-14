@@ -10,7 +10,18 @@ if(isset($_SESSION['username'])){
 
     <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
 
+<?php
+    if(isset($_POST["pChange"])){
+        priceUpdate($_GET["num"],$_POST["pChange"]);
+    }
+?>
 
+
+<?php
+    if(isset($_POST["sChange"])){
+        stockUpdate($_GET["num"],$_POST["sChange"]);
+    }
+?>
 
 
 
@@ -71,7 +82,107 @@ if(!isset($_GET["products"])){
 
 if(isset($_GET["prod"])){
     $row = $products[$_GET["num"]];
-    echo "<h1>".$_GET["prod"]."(product ".$row[0].")</h1>";
+    echo "<h1>".$_GET["prod"]." (product ".$row[0].")</h1>";
+?>
+    <table>
+    
+        <td>
+            <h3>Change Price</h3>
+            <p>New Price ($)</p>
+            <?php
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num.">";
+                
+                echo "<p><input type='number' value ='".$row[3]."' ></p>";
+                ?>
+                <button type = "submit" name="pChange">Save Price</button>
+            </form>
+        </td>
+    
+    
+        <td>
+            <h3>Restock</h3>
+            <?php
+            echo "<p>New stock quanity (now ".$row[4].")</p>";
+            
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
+                echo "<p><input type='number' value ='".$row[3]."' ></p>";
+                ?>
+                <button type = "submit" name="sChange">Save Stock</button>
+            </form>
+        </td> 
+
+
+    </table>
+<?php
+
+
+
+
+    $stockHis = prodStockHistory($_GET["num"]);
+?>
+    <h2>Stock History</h2>
+    <table>
+        <th>When</th>
+        <th>Action</th>
+        <th>Old_Stock</th>
+        <th>New_Stock</th>
+        <th>Change</th>
+        <th>By</th>
+        <th>Order</th>
+    <tr>
+<?php
+    foreach($stockHis as $his){
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($his[0]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[1]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[2]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[3]) . "</td>";
+        if(his[5]>0){
+            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
+        }else{
+            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+        }
+        echo "<td>" . htmlspecialchars($his[5]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[6]) . "</td>";
+    }
+
+?>
+    </tr>
+    </table>
+<?php  
+
+    $priceHis = prodPriceHistory($num);
+?>
+    <h2>Price History</h2>
+    <table>
+        <th>When</th>
+        <th>Action</th>
+        <th>Old_Price</th>
+        <th>New_Price</th>
+        <th>Change</th>
+        <th>By</th>
+        <th>Order</th>
+    <tr>
+<?php
+    foreach($priceHis as $his){
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($his[0]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[1]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[2]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[3]) . "</td>";
+        if(his[5]>0){
+            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
+        }else{
+            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+        }
+        echo "<td>" . htmlspecialchars($his[5]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[6]) . "</td>";
+    }
+
+?>
+    </tr>
+    </table>
+<?php
 }
 ?>
 </main>
