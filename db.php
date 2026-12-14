@@ -123,6 +123,30 @@ function add_cust($user, $pass, $cpass, $first, $last, $email, $address){
 ?>
 
 
+<?php
+function emp_password_set($user, $new, $conf){
+    if ($new != $conf){
+        return false;
+    }
+    try {
+        $dbh = connectDB();
+        $new_hashed = hash('sha256', $new);
+        //get product name, description, price and no. in stock
+        //this needs to change to not include id once joel changes database to be autoincrement
+        $statement = $dbh->prepare("UPDATE customer SET password_hash = :new
+        WHERE username = :user");
+        $statement->bindParam(":user", $user);
+        $statement->bindParam(":new", $new_hashed);
+        $statement->execute();
+        $dbh = null;
+        return true;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+};
+?>
+
 
 <?php
 function change_password($user, $curr, $new, $conf){
@@ -402,6 +426,22 @@ function remove_from_cart($user, $product){
 };
 ?>
 
+<?php
+function first_time_employee($user){
+    try{
+       $dbh = connectDB();
+       $statement = $dbh->prepare("SELECT Change_pass FROM employee WHERE username = :username");
+       $statement->bindParam(":username", $user);
+       $statement->execute();
+       $out =$statement->fetch();
+       $dbh = null;
+       return $out[0];
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+     }
+}
+?>
 
 <?php
 

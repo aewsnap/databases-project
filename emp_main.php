@@ -2,8 +2,13 @@
 <?php
 require "db.php";
 require "common.php";
-/*
-if (){
+top_header();
+
+
+if (first_time_employee($_SESSION["username"])){
+    if (isset($_GET["pass"])){
+        emp_password_set($_SESSION["username"], $_GET["newpass"], $_GET["conf"]);
+    }
     ?>
     <h1>Set your new password</h1>
     <p>This is your first login. Please replace the temporary password you recieved.</p>
@@ -15,8 +20,8 @@ if (){
             <button type="submit" name="changepass" value="change">Set password</button>
         </form>
         <?php
-}
-*/
+} else {
+
 
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
     if (isset($_POST["pChange"])) {
@@ -31,8 +36,6 @@ if (isset($_GET["prod"]) && isset($_GET["num"])) {
         exit();
     }
 }
-
-top_header();
 ?>
 
 <?php
@@ -199,5 +202,7 @@ if(isset($_GET['prod'])){
     </table>
 <?php
 }
+}
 ?>
+
 </main>
