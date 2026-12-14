@@ -96,6 +96,8 @@ if(isset($_SESSION['username'])){
 if(isset($_GET['prod'])){
     
 ?>
+
+    $row = products[$num];
     <table>
     
         <td>
@@ -149,7 +151,7 @@ if(isset($_GET['prod'])){
         echo "<td>" . htmlspecialchars($his[1]) . "</td>";
         echo "<td>" . htmlspecialchars($his[2]) . "</td>";
         echo "<td>" . htmlspecialchars($his[3]) . "</td>";
-        if(his[5]>0){
+        if($his[5]>0){
             echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
         }else{
             echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
@@ -182,7 +184,7 @@ if(isset($_GET['prod'])){
         echo "<td>" . htmlspecialchars($his[1]) . "</td>";
         echo "<td>" . htmlspecialchars($his[2]) . "</td>";
         echo "<td>" . htmlspecialchars($his[3]) . "</td>";
-        if(his[5]>0){
+        if($his[5]>0){
             echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
         }else{
             echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
