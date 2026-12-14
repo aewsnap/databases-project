@@ -71,7 +71,7 @@ if(!isset($_GET["products"])){
 
 if(isset($_GET["prod"])){
     $row = $products[$_GET["num"]];
-    echo "<h1>".$_GET."(product ".$row[0].")</h1>";
+    echo "<h1>".$_GET["prod"]."(product ".$row[0].")</h1>";
 }
 ?>
 </main>
