@@ -375,7 +375,7 @@ function prodStockHistory($num){
         (old_stock-new_stock) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
         where product_id = :id and (old_stock-new_stock) != 0 
-        SORT BY When" );
+        ORDER BY When" );
         $statement->bindParam(":id",$num);
         $statement->execute();
         $out = $statement->fetchAll();
@@ -397,7 +397,7 @@ function prodPriceHistory($num){
         (old_price-new_price) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
         where product_id = :id and (old_price-new_price) != 0 
-        SORT BY When" );
+        ORDER BY When" );
         $statement->bindParam(":id",$num);
         $statement->execute();
         $out = $statement->fetchAll();
