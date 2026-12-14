@@ -130,9 +130,12 @@ if (isset($_POST["created"])){
                 return;
             }
         }
-    ?>
-    <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
-    <?php
+    if ($_SESSION["role"] == 1){
+        echo "<p class='welcome'>Welcome, ".htmlspecialchars(cust_name($_SESSION["username"]))."!</p>";
+    } else if ($_SESSION["role"] == 2){
+        echo "<p class='welcome'>Welcome, ".htmlspecialchars($_SESSION["username"])."!</p>";
+    }
+
     if (isset($_GET["failed"])){
         echo "<p class='warn'>Wrong password.</p>";
     }
