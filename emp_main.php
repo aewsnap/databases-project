@@ -10,7 +10,7 @@ if (first_time_employee($_SESSION["username"])){
     if (isset($_GET["pass"])){
         if ($_POST["newpass"] != $_POST["conf"]){
             echo "<p class='warn'>The two passwords do not match.</p>";
-        } else if (mb_strlen($_POST["newpass"]) >= 8){
+        } else if (mb_strlen($_POST["newpass"]) < 8){
              echo "<p class='warn'>Password is not 8+ characters.</p>";
         } else{
             if (!emp_password_set($_SESSION["username"],$_POST["newpass"], $_POST["conf"])){

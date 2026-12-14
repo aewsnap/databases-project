@@ -554,7 +554,7 @@ function prodPriceHistory($num){
         $statement = $dbh->prepare("SELECT Time as 'When', action as 'Action', old_price as 'Old Price', new_price as 'New Price',
         (old_price-new_price) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
         FROM product_history 
-        where product_id = :id and (old_price-new_price) != 0 
+        where product_id = :id and (new_price-old_price) != 0 
         ORDER BY Time" );
         $statement->bindParam(":id",$num);
         $statement->execute();
@@ -578,8 +578,6 @@ function priceUpdate($emp,$num,$price){
         $before->execute();
         $before = $before->fetch();
         $old = $before[0];
-
-
 
         $statement = $dbh->prepare("UPDATE products SET price = :price WHERE product_id = :id");
         $statement->bindParam(":id", $num);
