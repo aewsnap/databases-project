@@ -260,14 +260,30 @@ function add_to_cart($user, $product, $quantity){
         $dbh = connectDB();
         $user = get_cust_id($user);
         $product = get_prod_id($product);
-        $statement = $dbh->prepare("INSERT INTO shopping_cart 
-        (customer_id, product_id, quantity) VALUES (:user, :product, :quantity)");
-        $statement->bindParam(":user", $user);
-        $statement->bindParam(":quantity", $quantity);
-        $statement->bindParam(":product", $product);
-        $statement->execute();
-        $dbh = null;
-        return true;
+        $check = $dbh->prepare("SELECT count* FROM shopping_cart AS sc INNER JOIN products AS p ON sc.product_id = p.product_id WHERE sc.customer_id = :customer_id and p.product_id = :product");
+        $check->bindParam(":customer_id", $user);
+        $check->bindParam(":product", $product);
+        $check->execute();
+        $check = $check->fetch();
+        if ($check > 0){
+            $statement = $dbh->prepare("UPDATE shopping_cart SET quantity = quantity + :quantity WHERE customer_id = :customer_id and product_id = :product");
+            $statement->bindParam(":customer_id", $user);
+            $statement->bindParam(":quantity", $quantity);
+            $statement->bindParam(":product", $product);
+            $statement->execute();
+            $dbh = null;
+            return true;
+        } else {
+
+            $statement = $dbh->prepare("INSERT INTO shopping_cart 
+            (customer_id, product_id, quantity) VALUES (:user, :product, :quantity)");
+            $statement->bindParam(":user", $user);
+            $statement->bindParam(":quantity", $quantity);
+            $statement->bindParam(":product", $product);
+            $statement->execute();
+            $dbh = null;
+            return true;
+        }
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
