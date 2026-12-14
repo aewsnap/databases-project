@@ -218,7 +218,8 @@ function check_stock($user){
          $curr->bindParam(":prod", $prod);
          $curr->execute();
          $instock = $curr->fetch();
-         if ($amount > $instock){
+         if ($amount > $instock[0]){
+            
             $dbh = null;
             return $out;
          }
