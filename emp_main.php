@@ -120,7 +120,7 @@ if(isset($_GET['prod'])){
             echo "<p>New stock quanity (now ".$row[4].")</p>";
             
             echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
-                echo "<p><input type='number' name='sChange' value ='".$row[3]."' ></p>";
+                echo "<p><input type='number' name='sChange' value ='".$row[4]."' ></p>";
                 ?>
                 <button type = "submit" >Save Stock</button>
             </form>
@@ -155,7 +155,7 @@ if(isset($_GET['prod'])){
         if($his[5]>0){
             echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
         }else{
-            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+            echo "<td>" . htmlspecialchars($his[4]) . "</td>";
         }
         echo "<td>" . htmlspecialchars($his[5]) . "</td>";
         echo "<td>" . htmlspecialchars($his[6]) . "</td>";
