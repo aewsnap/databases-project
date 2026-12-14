@@ -182,6 +182,7 @@ function make_order(){
 <?php
 function amount_in_cart($user, $item){
     $item = get_prod_id($item);
+    $user = get_cust_id($user);
     try{
        $dbh = connectDB();
         //get product no. in cart
