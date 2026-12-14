@@ -86,7 +86,7 @@ if(isset($_SESSION['username'])){
             echo "<td>" . htmlspecialchars($row[6]) . "</td>";
             echo "<td>";
             echo "<form method='post'>";
-            echo "<a href ='emp_main.php?prod=".$row[1]."&num=". $row[0]-1 ."'>Select</a>";
+            echo "<a href ='emp_main.php?prod=".$row[1]."&num=". $row[0] ."'>Select</a>";
             echo "</form>";
             
         }
@@ -100,7 +100,7 @@ if(isset($_SESSION['username'])){
 
 
 if(isset($_GET['prod'])){
-    $row = $products[$_GET["num"]];
+    $row = $products[$_GET["num"]-1];
     echo "<h1>".$_GET['prod']." (product ".$_GET["num"].")</h1>";
 ?>
 
