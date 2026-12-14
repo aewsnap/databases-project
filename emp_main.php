@@ -19,6 +19,7 @@ if (){
 */
 
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
+    echo $_POST["pChange"];
     if (isset($_POST["pChange"])) {
         priceUpdate($_GET["num"], $_POST["pChange"]);
         header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
