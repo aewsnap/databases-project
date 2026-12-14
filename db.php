@@ -497,6 +497,8 @@ function stockUpdate($num,$stock){
         $statement->bindParam(":id", $num);
         $statement->bindParam(":stock", $stock);
         $statement->execute();
+        $dbh = null;
+        return;
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
