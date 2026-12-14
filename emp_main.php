@@ -17,6 +17,7 @@ if (first_time_employee($_SESSION["username"])){
                 echo "<p class='warn'>New password same as old password.</p>";
             }
         }
+    }
     ?>
     <h1>Set your new password</h1>
     <p>This is your first login. Please replace the temporary password you recieved.</p>
