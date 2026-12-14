@@ -503,7 +503,7 @@ function prodPriceHistory($num){
 };
 ?>
 
-<? 
+<?php 
 function priceUpdate($num,$price){
     try{
         $dbh = connectDB();
@@ -518,7 +518,9 @@ function priceUpdate($num,$price){
         die();
     }
 };
+?>
 
+<?php
 function stockUpdate($num,$stock){
     try{
         $dbh = connectDB();
@@ -533,3 +535,4 @@ function stockUpdate($num,$stock){
         die();
     }
 };
+?>
