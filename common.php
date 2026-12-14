@@ -107,7 +107,7 @@ function show_cart($user){
             </tr>
         <?php
         //commented out for testing
-        $total = 0;
+        $total = 0.00;
         foreach ($products as $row) {
 
         //add the next row
@@ -121,7 +121,7 @@ function show_cart($user){
             echo "</form>";
             echo "</td>";
             echo "<td>$" . htmlspecialchars($row[3]);
-            $total = $total + (int) htmlspecialchars($row[3]);
+            $total = $total + htmlspecialchars($row[3]);
             echo "<form action='cust_main.php?cart=show' method='post'>";
             //call the function to remove it from the database here? or add a check elsewhere
             echo "<button class='secondary' type='submit' name='remove' value='".$row[0]."'>Remove</button>";
