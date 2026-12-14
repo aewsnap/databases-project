@@ -56,7 +56,7 @@ if(!isset($_GET["products"])){
             echo "<td>" . htmlspecialchars($row[6]) . "</td>";
             echo "<td>";
             echo "<form method='post'>";
-            echo "<a href ='emp_main.php?prod=row[1]'>";
+            echo "<a href ='emp_main.php?prod=row[1]'>Select</a>";
             echo "</form>";
         }
     ?>
