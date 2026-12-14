@@ -75,6 +75,7 @@ if(isset($_GET["prod"])){
 
     $stockHis = prodStockHistory($_GET["num"]);
 ?>
+    <h2>Stock History</h2>
     <table>
         <th>When</th>
         <th>Action</th>
@@ -107,6 +108,7 @@ if(isset($_GET["prod"])){
 
     $priceHis = prodPriceHistory($num);
 ?>
+    <h2>Price History</h2>
     <table>
         <th>When</th>
         <th>Action</th>
