@@ -543,19 +543,47 @@ function prodPriceHistory($num){
 ?>
 
 <?php 
-function priceUpdate($num,$price){
+function priceUpdate($emp,$num,$price){
+    $emp = get_emp_id($emp);
     try{
         $dbh = connectDB();
+        $before = $dbh->prepare("SELECT price FROM products where product_id = :id");
+        $before->bindParam(":id", $num);
+        $before->execute();
+        $before = $before->fetch();
+        $old = $before[0];
+
+
+
         $statement = $dbh->prepare("UPDATE products SET price = :price WHERE product_id = :id");
         $statement->bindParam(":id", $num);
         $statement->bindParam(":price", $price);
         $statement->execute();
+
+        $history  = $dbh->prepare("CALL log_product_update(:id,:emp,NULL,NULL,NULL,:old,NULL,:new,'UPDATE')");
+        $history->bindParam(":id",$num);
+        $history->bindParam(":emp",$emp);
+        $history->bindParam(":old",$old);
+        $history->bindParam(":new",$price);
+        $history->execute();
+
+
+
         $dbh = null;
         return;
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
+    /*IN in_product_id INT,
+	IN in_employee_id INT,
+	IN in_customer_id INT,
+	IN in_order_id INT,
+	IN in_old_stock INT,
+	IN in_old_price DECIMAL(10,2),
+	IN in_new_stock INT,
+	IN in_new_price DECIMAL(10,2),
+	IN in_action_type ENUM('INSERT', 'UPDATE', 'DELETE') */
 };
 ?>
 

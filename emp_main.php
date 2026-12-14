@@ -24,15 +24,15 @@ if (first_time_employee($_SESSION["username"])){
 
 
 if (isset($_GET["prod"]) && isset($_GET["num"])) {
-    echo $_POST["pChange"];
+
     if (isset($_POST["pChange"])) {
-        priceUpdate($_GET["num"], $_POST["pChange"]);
+        priceUpdate($_SESSION["username"],$_GET["num"], $_POST["pChange"]);
         header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
         exit();
     }
 
     if (isset($_POST["sChange"])) {
-        stockUpdate($_GET["num"], $_POST["sChange"]);
+        stockUpdate($_SESSION["username"],$_GET["num"], $_POST["sChange"]);
         header("Location: emp_main.php?prod=" . ($_GET["prod"]) . "&num=" . ($_GET["num"]));
         exit();
     }
