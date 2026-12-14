@@ -90,7 +90,7 @@ if(isset($_GET["prod"])){
             <h3>Change Price</h3>
             <p>New Price ($)</p>
             <?php
-            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num.">";
+            echo "<form method='post' action='emp_main.php?prod=".$row[1]."&num=".$num."'>";
                 
                 echo "<p><input type='number' name='pChange' value ='".$row[3]."' ></p>";
                 ?>
