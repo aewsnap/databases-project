@@ -366,4 +366,45 @@ function empProducts(){
 
 ?>
 
+<?php
+function prodStockHistory($num){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT Time as 'When', action as 'Action', old_stock as 'Old Stock', new_stock as 'New Stock',
+        (old_stock-new_stock) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
+        FROM product_history 
+        where product_id = :id and (old_stock-new_stock) != 0 
+        SORT BY Time" );
+        $statement->bindParam(":id",$num);
+        $statement->execute();
+        $out = $statement->fetchAll();
+        $dbh = null;
+        return $out;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+?>
 
+
+<?php
+function prodPriceHistory($num){
+    try{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT Time as 'When', action as 'Action', old_price as 'Old Price', new_price as 'New Price',
+        (old_price-new_price) as 'Change', employee_id as 'Emp', customer_id as 'Cust' , order_id as 'Order' 
+        FROM product_history 
+        where product_id = :id and (old_price-new_price) != 0 
+        SORT BY Time" );
+        $statement->bindParam(":id",$num);
+        $statement->execute();
+        $out = $statement->fetchAll();
+        $dbh = null;
+        return $out;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+?>
