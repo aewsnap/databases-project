@@ -153,8 +153,13 @@ if (isset($_POST["created"])){
         </form>
         <?php
     } else {
+        
+        if ($_SESSION["role"] == 1){
+            echo "<p class='welcome'>Welcome, ".htmlspecialchars(cust_name($_SESSION["username"]))."!</p>";
+        } else if ($_SESSION["role"] == 2){
+            echo "<p class='welcome'>Welcome, ".htmlspecialchars($_SESSION["username"])."!</p>";
+        }
         ?>
-        <p>Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
         <h1>Logout</h1>
         <div>
         <form action="login.php" method="post">
