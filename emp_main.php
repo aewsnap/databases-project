@@ -8,7 +8,7 @@ top_header();
 if(isset($_SESSION['username'])){
 ?>
 
-    <p class="welcome">Welcome, <?=htmlspecialchars(cust_name($_SESSION["username"]))?>!</p>
+    <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
 
 
 
@@ -104,6 +104,38 @@ if(isset($_GET["prod"])){
     </tr>
     </table>
 <?php  
+
+    $priceHis = prodPriceHistory($num);
+?>
+    <table>
+        <th>When</th>
+        <th>Action</th>
+        <th>Old_Price</th>
+        <th>New_Price</th>
+        <th>Change</th>
+        <th>By</th>
+        <th>Order</th>
+    <tr>
+<?php
+    foreach($priceHis as $his){
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($his[0]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[1]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[2]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[3]) . "</td>";
+        if(his[5]>0){
+            echo "<td>+" . htmlspecialchars($his[4]) . "</td>";
+        }else{
+            echo "<td>-" . htmlspecialchars($his[4]) . "</td>";
+        }
+        echo "<td>" . htmlspecialchars($his[5]) . "</td>";
+        echo "<td>" . htmlspecialchars($his[6]) . "</td>";
+    }
+
+?>
+    </tr>
+    </table>
+<?php
 }
 ?>
 </main>
