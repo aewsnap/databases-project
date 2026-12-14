@@ -11,15 +11,21 @@ if(isset($_SESSION['username'])){
     <p class="welcome">Welcome, <?=htmlspecialchars($_SESSION["username"])?>!</p>
 
 <?php
-    if(isset($_POST["pChange"])){
-        priceUpdate($_GET["num"],$_POST["pChange"]);
+    if (isset($_POST["pChange"]) && isset($_GET["num"])) {
+        priceUpdate($_GET["num"], $_POST["pChange"]);
+        // Redirect to clear post data and refresh clean
+        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        exit();
     }
 ?>
 
 
 <?php
-    if(isset($_POST["sChange"])){
-        stockUpdate($_GET["num"],$_POST["sChange"]);
+    if (isset($_POST["sChange"]) && isset($_GET["num"])) {
+        stockUpdate($_GET["num"], $_POST["sChange"]);
+        // Redirect to clear post data and refresh clean
+        header("Location: emp_main.php?prod=" . urlencode($_GET["prod"]) . "&num=" . urlencode($_GET["num"]));
+        exit();
     }
 ?>
 
